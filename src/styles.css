@@ -75,8 +75,9 @@
 .header-action { display: flex; flex-direction: column; gap: 5px; font-size: 10px; color: var(--inverse); align-items: center; }
 .header-action svg { width: 20px; height: 20px; }
 .nav-row { background: var(--ink-secondary); border-top: 1px solid color-mix(in oklch, var(--inverse) 7%, transparent); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 47px; }
-.nav-links { display: flex; height: 100%; align-items: stretch; gap: 28px; }
+.nav-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; height: 47px; }
+.nav-links { display: flex; min-width: 0; height: 100%; align-items: stretch; gap: 28px; overflow-x: auto; white-space: nowrap; }
+.nav-link, .create-shop-nav { flex-shrink: 0; }
 .nav-link { display: flex; align-items: center; font-size: 13px; font-weight: 500; color: var(--inverse); position: relative; }
 .nav-link.active { color: var(--primary); }
 .nav-link.active:after { content: ''; position: absolute; height: 3px; background: var(--primary); bottom: 0; left: 0; right: 0; }
@@ -219,7 +220,10 @@
   .header-top { height: auto; padding-block: 16px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 15px; }
   .brand-main { font-size: 22px; }.brand-infinity { font-size: 30px; }.brand-sub { font-size: 8px; }
   .header-search { grid-column: 1 / -1; grid-row: 2; width: 100%; }.header-actions { gap: 9px; }.header-actions .optional-action { display: none; }
-  .nav-inner { height: 44px; }.nav-links { gap: 21px; overflow-x: auto; white-space: nowrap; }.nav-link { font-size: 12px; }.create-shop-nav { display: none; }
+  .nav-inner { grid-template-columns: minmax(0,1fr); height: auto; gap: 8px; padding-bottom: 12px; }
+  .nav-links { gap: 21px; height: 44px; }
+  .nav-link { font-size: 12px; }
+  .create-shop-nav { display: inline-flex; width: 100%; min-height: 44px; }
   .journey { overflow-x: auto; grid-template-columns: repeat(6,140px); padding-block: 12px; }.journey-step { font-size: 11px; }
   .market-hero { height: 295px; }.market-hero > img { opacity: .58; }.hero-content h1 { font-size: 39px; }.hero-content p { font-size: 14px; }.hero-eyebrow { font-size: 9px; letter-spacing: 2px; }.hero-caption { font-size: 9px; }
   .category-strip { grid-template-columns: repeat(4,1fr); gap: 12px; padding-block: 17px; }.category-button { font-size: 10px; }
