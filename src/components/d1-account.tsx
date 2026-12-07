@@ -450,6 +450,12 @@ function ProfileCard({
       text: 'Gérez vos brouillons et publications',
     },
     {
+      to: '/mes-boutiques' as const,
+      icon: Package,
+      title: 'Mes boutiques',
+      text: 'Suivez la validation et la visibilité de votre boutique',
+    },
+    {
       to: '/fiche-produit-ia' as const,
       icon: Sparkles,
       title: 'Fiche produit IA',

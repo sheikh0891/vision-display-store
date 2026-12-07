@@ -22,6 +22,7 @@ import { Route as CreerBoutiqueRouteImport } from './routes/creer-boutique'
 import { Route as FavorisRouteImport } from './routes/favoris'
 import { Route as FicheProduitIaRouteImport } from './routes/fiche-produit-ia'
 import { Route as MesAnnoncesRouteImport } from './routes/mes-annonces'
+import { Route as MesBoutiquesRouteImport } from './routes/mes-boutiques'
 import { Route as MesProduitsRouteImport } from './routes/mes-produits'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as MonCompteRouteImport } from './routes/mon-compte'
@@ -99,6 +100,11 @@ const MesAnnoncesRoute = MesAnnoncesRouteImport.update({
   path: '/mes-annonces',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MesBoutiquesRoute = MesBoutiquesRouteImport.update({
+  id: '/mes-boutiques',
+  path: '/mes-boutiques',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MesProduitsRoute = MesProduitsRouteImport.update({
   id: '/mes-produits',
   path: '/mes-produits',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/favoris': typeof FavorisRoute
   '/fiche-produit-ia': typeof FicheProduitIaRoute
   '/mes-annonces': typeof MesAnnoncesRoute
+  '/mes-boutiques': typeof MesBoutiquesRoute
   '/mes-produits': typeof MesProduitsRoute
   '/messages': typeof MessagesRoute
   '/mon-compte': typeof MonCompteRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/favoris': typeof FavorisRoute
   '/fiche-produit-ia': typeof FicheProduitIaRoute
   '/mes-annonces': typeof MesAnnoncesRoute
+  '/mes-boutiques': typeof MesBoutiquesRoute
   '/mes-produits': typeof MesProduitsRoute
   '/messages': typeof MessagesRoute
   '/mon-compte': typeof MonCompteRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/favoris': typeof FavorisRoute
   '/fiche-produit-ia': typeof FicheProduitIaRoute
   '/mes-annonces': typeof MesAnnoncesRoute
+  '/mes-boutiques': typeof MesBoutiquesRoute
   '/mes-produits': typeof MesProduitsRoute
   '/messages': typeof MessagesRoute
   '/mon-compte': typeof MonCompteRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/favoris'
     | '/fiche-produit-ia'
     | '/mes-annonces'
+    | '/mes-boutiques'
     | '/mes-produits'
     | '/messages'
     | '/mon-compte'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/favoris'
     | '/fiche-produit-ia'
     | '/mes-annonces'
+    | '/mes-boutiques'
     | '/mes-produits'
     | '/messages'
     | '/mon-compte'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/favoris'
     | '/fiche-produit-ia'
     | '/mes-annonces'
+    | '/mes-boutiques'
     | '/mes-produits'
     | '/messages'
     | '/mon-compte'
@@ -329,6 +341,7 @@ export interface RootRouteChildren {
   FavorisRoute: typeof FavorisRoute
   FicheProduitIaRoute: typeof FicheProduitIaRoute
   MesAnnoncesRoute: typeof MesAnnoncesRoute
+  MesBoutiquesRoute: typeof MesBoutiquesRoute
   MesProduitsRoute: typeof MesProduitsRoute
   MessagesRoute: typeof MessagesRoute
   MonCompteRoute: typeof MonCompteRoute
@@ -435,6 +448,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MesAnnoncesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mes-boutiques': {
+      id: '/mes-boutiques'
+      path: '/mes-boutiques'
+      fullPath: '/mes-boutiques'
+      preLoaderRoute: typeof MesBoutiquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mes-produits': {
       id: '/mes-produits'
       path: '/mes-produits'
@@ -529,6 +549,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavorisRoute: FavorisRoute,
   FicheProduitIaRoute: FicheProduitIaRoute,
   MesAnnoncesRoute: MesAnnoncesRoute,
+  MesBoutiquesRoute: MesBoutiquesRoute,
   MesProduitsRoute: MesProduitsRoute,
   MessagesRoute: MessagesRoute,
   MonCompteRoute: MonCompteRoute,

@@ -36,6 +36,7 @@ type D1Path =
   | '/auth/google/exchange'
   | '/my/products'
   | '/me/stores'
+  | '/stores'
   | '/products'
   | `/me/products?store=${string}`
   | `/products/${string}`
