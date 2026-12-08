@@ -58,7 +58,7 @@ async def sign_in(page, state):
     await page.goto(f"{BASE}/mon-compte", wait_until="networkidle")
     await page.fill("input[name=email]", state["email"])
     await page.fill("input[name=password]", state["password"])
-    await page.locator("form button[type=submit]").first.click()
+    await page.locator("main").get_by_role("button", name="Me connecter", exact=True).click()
     await page.get_by_role("link", name="Mes boutiques").first.wait_for(timeout=30000)
 
 
