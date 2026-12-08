@@ -1,5 +1,6 @@
 # TOUT∞SUITE ANNONCES
-- [ ] Parcours vendeur : enregistrer une demande de boutique, suivre sa validation et vérifier sa présence réelle dans l’annuaire ; publication après validation administrative, aucun paiement simulé.
+- [x] Parcours vendeur : demande de boutique (/creer-boutique), suivi et vérification réelle dans l’annuaire (/mes-boutiques) ; publication après validation administrative, aucun paiement simulé ; vérifié le 8 déc. 2026 sur l’API réelle jusqu’à l’état « en attente » ; confirmation d’une boutique validée couverte par les tests seulement ; 171 tests.
+- [ ] Supprimer le compte de test boutique-test-1796736615@example.com et sa boutique en attente « Boutique Test 1796736615 » (créés le 8 déc. 2026).
 - [x] Affichage mobile professionnel : cartes lisibles, photos intégrales sans déformation, galerie à hauteur naturelle limitée à l’écran, formules et étapes lisibles ; vérifié 320/360/390/430/1057 px et vraie photo 1236×1280 affichée 362×375 ; 17 tests concernés réussis.
 - [x] Déplacer les prévisions financières de l'accueil vers Administration › Transactions, servies uniquement après vérification admin côté serveur ; 158 tests ; affichage admin réel non vérifié faute de session admin.
 - [x] Corriger « Messages reçus » : états chargement / connecté / non connecté / erreur distincts, non-lus, conversation dépliable, mobile ; vérifié avec un compte de test réel (GET /me/announcement-messages 200) sur 360, 390 et 1280 px ; 156 tests. Aucun changement Worker ; redéployer le frontend officiel.
