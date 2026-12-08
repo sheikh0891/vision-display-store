@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { InfoPage } from '@/components/content-pages'
+import { ToutColisPage } from '@/components/tout-colis'
 import { pageHead } from '@/lib/page-head'
-export const Route = createFileRoute('/tout-colis')({ head: () => pageHead('TOUT COLIS', 'Consultez TOUT COLIS sur TOUT∞SUITE ANNONCES, votre marketplace au Sénégal.'), component: Page })
-function Page() { return <InfoPage kind="tout-colis"/> }
+export const Route = createFileRoute('/tout-colis')({ head: () => pageHead('TOUT COLIS — expédition et suivi de colis', 'Demandez un devis d’expédition au Sénégal ou à l’international avec TOUT COLIS, puis suivez votre colis avec sa référence.'), component: ToutColisPage })

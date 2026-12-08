@@ -152,3 +152,7 @@ npm run admin:temporary-role -- revoke email@exemple.com    # retrait immédiat
 ```
 
 Le rôle cesse d'agir dès son expiration (contrôle à chaque requête) et la ligne est supprimée par le cron toutes les 10 minutes. Un admin permanent n'est jamais modifié ; aucun compte n'est créé.
+
+## TOUT COLIS
+
+Migration additive `0012_parcel_requests.sql` (table `parcel_requests`, aucune donnée existante modifiée). Routes : `POST /parcels`, `GET /me/parcels`, `POST /me/parcels/:id/accept|cancel` (session, limitées au propriétaire, 10 demandes par jour), `GET /parcels/track/:reference` (public, statut et trajet uniquement), `GET /admin/parcels` et `PATCH /admin/parcels/:id` (administrateur : devis en FCFA, statut, message). Activation : `npm run migrate:remote` puis `npm run deploy`.

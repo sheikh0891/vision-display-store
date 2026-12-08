@@ -17,6 +17,7 @@ import {
   LogOut,
   Mail,
   Menu,
+  Package,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -45,6 +46,7 @@ import {
   bulkDeleteAdmin,
   updateAdminReport,
 } from "@/lib/admin.functions";
+import { AdminParcels } from "./admin-parcels";
 import { logoutD1 } from "@/lib/favorites.functions";
 import { AuditPanel, DeleteDialog, ForecastPanel, ModerationPanel, StatsPanel, type DeleteRequest } from "./admin-console";
 import type {
@@ -61,7 +63,7 @@ import type {
 
 type Section =
   | "dashboard" | "users" | "stores" | "announcements" | "categories" | "messages"
-  | "favorites" | "payments" | "moderation" | "activity" | "settings" | "security";
+  | "favorites" | "parcels" | "payments" | "moderation" | "activity" | "settings" | "security";
 type WriteResult = { error: string | null; status: number };
 const PAGE_SIZE = 20;
 const labels: Record<string, string> = {
@@ -304,6 +306,7 @@ export function AdminDashboard() {
     { id: "categories", label: "Catégories", icon: Tags },
     { id: "messages", label: "Messages", icon: Mail },
     { id: "favorites", label: "Favoris", icon: Heart },
+    { id: "parcels", label: "Tout Colis", icon: Package },
     { id: "payments", label: "Transactions", icon: CreditCard },
     { id: "moderation", label: "Modération", icon: Flag, badge: openReports },
     { id: "activity", label: "Activité admin", icon: Activity },
@@ -634,6 +637,7 @@ export function AdminDashboard() {
           {section === "categories" && <InfoCard icon={Tags} title="Catégories">La gestion des catégories (ajout, renommage) n’est pas encore disponible dans l’API. Les catégories actuelles restent celles du site.</InfoCard>}
           {section === "messages" && <InfoCard icon={Mail} title="Messages">Les messages entre visiteurs et vendeurs sont privés : seul leur nombre est visible dans le Dashboard. Leur contenu reste réservé aux vendeurs.</InfoCard>}
           {section === "favorites" && <InfoCard icon={Heart} title="Favoris">Les favoris sont personnels ; seul leur total apparaît dans le Dashboard. Ils sont supprimés automatiquement avec l’annonce concernée.</InfoCard>}
+          {section === "parcels" && <AdminParcels />}
           {section === "payments" && <div className="mb-4"><ForecastPanel /></div>}
           {section === "payments" && <InfoCard icon={CreditCard} title="Transactions et paiements">Aucun prestataire de paiement réel n’est encore connecté (Wave, Orange Money…). Aucune transaction n’est donc affichée.</InfoCard>}
           {section === "settings" && <InfoCard icon={Settings} title="Paramètres">Les paramètres sensibles (secrets, base de données, domaines) restent gérés dans Cloudflare et ne sont jamais exposés ici.</InfoCard>}

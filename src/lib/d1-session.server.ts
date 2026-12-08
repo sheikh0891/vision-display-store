@@ -22,6 +22,12 @@ type D1Path =
   | '/admin/audit'
   | '/admin/bulk-delete'
   | '/reports'
+  | '/parcels'
+  | '/me/parcels'
+  | `/me/parcels/${string}/${'accept' | 'cancel'}`
+  | `/parcels/track/${string}`
+  | '/admin/parcels'
+  | `/admin/parcels/${string}`
   | `/admin/users/${string}`
   | `/admin/stores/${string}`
   | `/admin/announcements/${string}`
