@@ -1,4 +1,5 @@
 # TOUT∞SUITE ANNONCES
+- [x] Page Tout Colis en présentation publicitaire (grande photo, accroche, étapes, deux visuels Sénégal / international) sans promesse de délai ni de prix ; vérifiée à 1175 et 390 px.
 - [x] Suivi de la demande de boutique dans Mon compte (« Mes demandes de boutique »), sur la confirmation et dans Mes boutiques ; décision « Refusée » ajoutée à Administration › Boutiques (migration 0013 + déploiement Worker requis pour le refus et les dates).
 - [ ] E-mail au créateur quand sa boutique est validée ou refusée (demandé le 9 déc. 2026) : bloqué tant qu’aucun domaine d’envoi n’est relié au projet ; ensuite, créer les deux modèles et envoyer depuis la fonction serveur d’administration après confirmation du Worker (qui renvoie déjà le nom et l’e-mail du propriétaire).
 - [x] Page `/confirmation-boutique` après enregistrement vérifié : prochaines étapes, rappel 0 FCFA sans paiement, rechargement et identifiant inconnu contrôlés ; parcours réel mobile réussi le 9 déc. 2026.

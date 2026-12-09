@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import heroImage from '@/assets/tout-colis-hero.jpg'
+import doorstepImage from '@/assets/tout-colis-doorstep.jpg'
+import internationalImage from '@/assets/tout-colis-international.jpg'
 import { Link } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { CheckCircle2, MapPin, Package, RefreshCw, Search, Send, Truck } from 'lucide-react'
@@ -112,10 +115,36 @@ export function ToutColisPage() {
   useEffect(() => { if (userId) void load(); else setList({ status: 'unauthenticated', parcels: [], error: null }) }, [userId, load])
   const replace = (parcel: Parcel) => setList(current => ({ ...current, parcels: current.parcels.map(p => p.id === parcel.id ? parcel : p) }))
   const signedIn = Boolean(userId)
-  return <main className="container-site page-main">
-    <div className="eyebrow">EXPÉDIEZ. TOUT DE SUITE.</div><h1>TOUT COLIS</h1>
-    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Envoyez un colis au Sénégal ou à l’international. Décrivez votre envoi, recevez un devis, acceptez-le, puis suivez votre colis avec sa référence.</p>
-    <ol className="my-7 grid gap-3 sm:grid-cols-3">{([[Send, '1. Votre demande', 'Départ, destination, poids et contenu.'], [Package, '2. Votre devis', 'Le prix vous est communiqué ici, en FCFA.'], [Truck, '3. Le suivi', 'Suivez chaque étape avec votre référence.']] as const).map(([Icon, title, text]) => <li key={title} className="rounded-lg border border-border bg-card p-4"><Icon className="mb-2 size-6 text-primary" aria-hidden="true"/><strong className="block text-sm">{title}</strong><span className="text-sm text-muted-foreground">{text}</span></li>)}</ol>
+  return <main>
+    <section className="colis-hero" aria-labelledby="colis-title">
+      <img src={heroImage} alt="Livreur TOUT COLIS portant un colis devant son véhicule de livraison à Dakar" width={1792} height={1008} fetchPriority="high"/>
+      <div className="colis-hero-shade" aria-hidden="true"/>
+      <div className="container-site colis-hero-content">
+        <p className="colis-kicker"><span/>TOUT COLIS · SÉNÉGAL &amp; INTERNATIONAL</p>
+        <h1 id="colis-title">Vos colis partent.<br/><em>Tout de suite.</em></h1>
+        <p className="colis-lead">Décrivez votre envoi, recevez votre devis en FCFA, puis suivez votre colis à chaque étape avec sa référence.</p>
+        <div className="colis-cta">
+          <Button asChild size="lg"><a href="#demande"><Send/>Demander un devis</a></Button>
+          <a className="colis-ghost" href="#suivi"><Truck aria-hidden="true"/>Suivre un colis</a>
+        </div>
+        <ul className="colis-proof">
+          <li><strong>Devis</strong> sur demande, en FCFA</li>
+          <li><strong>Suivi</strong> par référence</li>
+          <li><strong>Aucun</strong> paiement en ligne</li>
+        </ul>
+      </div>
+    </section>
+
+    <section className="colis-steps" aria-label="Comment ça marche">
+      <ol className="container-site">{([[Send, 'Votre demande', 'Départ, destination, poids et contenu.'], [Package, 'Votre devis', 'Le prix vous est communiqué ici, en FCFA.'], [Truck, 'Le suivi', 'Suivez chaque étape avec votre référence.']] as const).map(([Icon, title, text], index) => <li key={title}><span className="colis-step-number" aria-hidden="true">0{index + 1}</span><div><strong><Icon aria-hidden="true"/>{title}</strong><span>{text}</span></div></li>)}</ol>
+    </section>
+
+    <section className="container-site colis-showcase" aria-label="Nos expéditions">
+      <figure><img src={doorstepImage} alt="Livreur remettant un colis à une cliente devant chez elle" width={1472} height={1104} loading="lazy"/><figcaption><span>AU SÉNÉGAL</span><strong>De la main à la main</strong><p>De Dakar aux régions, votre colis est remis à son destinataire.</p></figcaption></figure>
+      <figure><img src={internationalImage} alt="Colis prêts à être chargés dans un avion-cargo" width={1472} height={1104} loading="lazy"/><figcaption><span>À L’INTERNATIONAL</span><strong>Le monde à portée de colis</strong><p>Indiquez le pays de destination : votre devis en tient compte.</p></figcaption></figure>
+    </section>
+
+    <div className="container-site page-main colis-service" id="demande">
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <section className="min-w-0 rounded-lg border border-border bg-card p-5 shadow-sm" aria-labelledby="request-title"><h2 id="request-title" className="mb-4 text-2xl">Demander une expédition</h2>
         {favoriteState.loading && !signedIn ? <p role="status" className="text-sm text-muted-foreground">Chargement…</p>
@@ -124,7 +153,7 @@ export function ToutColisPage() {
           : <RequestForm onCreated={parcel => { setCreated(parcel); setList(current => ({ status: 'ok', error: null, parcels: [parcel, ...current.parcels] })) }}/>}
       </section>
       <div className="min-w-0 space-y-8">
-        <Tracking/>
+        <div id="suivi" className="scroll-mt-6"><Tracking/></div>
         {signedIn && <section aria-labelledby="mine-title"><div className="mb-4 flex items-center justify-between gap-3"><h2 id="mine-title" className="text-2xl">Mes expéditions</h2><Button variant="outline" size="sm" disabled={list.status === 'loading'} onClick={() => void load()}><RefreshCw/>Actualiser</Button></div>
           {list.status === 'loading' && !list.parcels.length && <p role="status" className="text-sm text-muted-foreground">Chargement de vos expéditions…</p>}
           {list.error && list.status !== 'loading' && <p role="alert" className="notice">{list.error}</p>}
@@ -132,6 +161,7 @@ export function ToutColisPage() {
           <div className="space-y-3">{list.parcels.map(parcel => <ParcelCard key={parcel.id} parcel={parcel} onChange={replace}/>)}</div>
         </section>}
       </div>
+    </div>
     </div>
   </main>
 }
