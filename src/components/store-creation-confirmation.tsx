@@ -87,6 +87,7 @@ export function StoreCreationConfirmation({ id }: { id?: string }) {
       </section>
 
       <div className="mt-7 flex flex-wrap gap-3">
+        <Button asChild><Link to="/premiere-boutique">Continuer vers mes premiers produits <ArrowRight/></Link></Button>
         <Button asChild><Link to="/mon-compte" hash="demandes-boutique">Suivre ma demande <ArrowRight/></Link></Button>
         <Button variant="outline" asChild><Link to="/mes-boutiques">Mes boutiques</Link></Button>
         <Button variant="outline" asChild><Link to="/">Retour à l’accueil</Link></Button>

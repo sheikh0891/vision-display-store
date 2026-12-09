@@ -29,6 +29,7 @@ import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as MonCompteRouteImport } from './routes/mon-compte'
 import { Route as PaiementRouteImport } from './routes/paiement'
 import { Route as PanierRouteImport } from './routes/panier'
+import { Route as PremiereBoutiqueRouteImport } from './routes/premiere-boutique'
 import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as SuiviRouteImport } from './routes/suivi'
 import { Route as ToutColisRouteImport } from './routes/tout-colis'
@@ -136,6 +137,11 @@ const PanierRoute = PanierRouteImport.update({
   path: '/panier',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PremiereBoutiqueRoute = PremiereBoutiqueRouteImport.update({
+  id: '/premiere-boutique',
+  path: '/premiere-boutique',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PromotionsRoute = PromotionsRouteImport.update({
   id: '/promotions',
   path: '/promotions',
@@ -188,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/mon-compte': typeof MonCompteRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
+  '/premiere-boutique': typeof PremiereBoutiqueRoute
   '/promotions': typeof PromotionsRoute
   '/suivi': typeof SuiviRoute
   '/tout-colis': typeof ToutColisRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/mon-compte': typeof MonCompteRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
+  '/premiere-boutique': typeof PremiereBoutiqueRoute
   '/promotions': typeof PromotionsRoute
   '/suivi': typeof SuiviRoute
   '/tout-colis': typeof ToutColisRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/mon-compte': typeof MonCompteRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
+  '/premiere-boutique': typeof PremiereBoutiqueRoute
   '/promotions': typeof PromotionsRoute
   '/suivi': typeof SuiviRoute
   '/tout-colis': typeof ToutColisRoute
@@ -275,6 +284,7 @@ export interface FileRouteTypes {
     | '/mon-compte'
     | '/paiement'
     | '/panier'
+    | '/premiere-boutique'
     | '/promotions'
     | '/suivi'
     | '/tout-colis'
@@ -303,6 +313,7 @@ export interface FileRouteTypes {
     | '/mon-compte'
     | '/paiement'
     | '/panier'
+    | '/premiere-boutique'
     | '/promotions'
     | '/suivi'
     | '/tout-colis'
@@ -331,6 +342,7 @@ export interface FileRouteTypes {
     | '/mon-compte'
     | '/paiement'
     | '/panier'
+    | '/premiere-boutique'
     | '/promotions'
     | '/suivi'
     | '/tout-colis'
@@ -360,6 +372,7 @@ export interface RootRouteChildren {
   MonCompteRoute: typeof MonCompteRoute
   PaiementRoute: typeof PaiementRoute
   PanierRoute: typeof PanierRoute
+  PremiereBoutiqueRoute: typeof PremiereBoutiqueRoute
   PromotionsRoute: typeof PromotionsRoute
   SuiviRoute: typeof SuiviRoute
   ToutColisRoute: typeof ToutColisRoute
@@ -510,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanierRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/premiere-boutique': {
+      id: '/premiere-boutique'
+      path: '/premiere-boutique'
+      fullPath: '/premiere-boutique'
+      preLoaderRoute: typeof PremiereBoutiqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/promotions': {
       id: '/promotions'
       path: '/promotions'
@@ -576,6 +596,7 @@ const rootRouteChildren: RootRouteChildren = {
   MonCompteRoute: MonCompteRoute,
   PaiementRoute: PaiementRoute,
   PanierRoute: PanierRoute,
+  PremiereBoutiqueRoute: PremiereBoutiqueRoute,
   PromotionsRoute: PromotionsRoute,
   SuiviRoute: SuiviRoute,
   ToutColisRoute: ToutColisRoute,

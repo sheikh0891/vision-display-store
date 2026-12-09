@@ -8,7 +8,7 @@ import { formatMoney } from '@/lib/catalog'
 export function EntrepreneurGallery() {
   const { shops, products } = useMarket()
   const entries = entrepreneurGallery(shops, products)
-  return <section className="entrepreneur-gallery" aria-labelledby="entrepreneur-gallery-title">
+  return <section id="galerie-entrepreneurs" className="entrepreneur-gallery" aria-labelledby="entrepreneur-gallery-title">
     <div className="container-site">
       <div className="entrepreneur-gallery-heading">
         <div><p className="eyebrow">LE SAVOIR-FAIRE EN VITRINE</p><h2 id="entrepreneur-gallery-title">Des boutiques. Des idées.<br/>Et bientôt la vôtre.</h2></div>

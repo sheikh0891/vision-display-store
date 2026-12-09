@@ -19,6 +19,7 @@ export function StoreInvitation() {
           <Button asChild variant="outline" size="lg"><a href="#annuaire">Découvrir les boutiques <ArrowDown/></a></Button>
         </div>
         <p className="store-invitation-note">Votre demande est examinée par l’administration avant publication.</p>
+        <Link to="/premiere-boutique" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold underline">Première boutique ? Suivre le parcours guidé <ArrowRight className="size-4"/></Link>
       </div>
     </section>
     <section className="store-invitation-benefits" aria-label="Votre boutique gratuite">

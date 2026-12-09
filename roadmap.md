@@ -62,3 +62,5 @@
 - [x] Donner à la page Boutiques une présentation attrayante pour les entrepreneurs, avec création gratuite mise en valeur.
 
 - [x] Galerie des entrepreneurs : boutiques reliées à leurs produits par identifiant, photos et prix réels, liens directs ; état vide et création gratuite vérifiés sur mobile et ordinateur, catalogue public sans boutique actuellement.
+
+- [x] Parcours guidé de première boutique : création gratuite, validation, publication des produits et galerie ; progression basée sur les lectures privées/publiques, liens vérifiés sur mobile et ordinateur. Validation réelle complète attend une boutique approuvée avec produits publics.

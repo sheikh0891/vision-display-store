@@ -614,3 +614,16 @@
   .entrepreneur-gallery-empty > a { grid-column: 1 / -1; min-height: 44px; }
 }
 @media (max-width: 359px) { .entrepreneur-products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Parcours de première boutique : progression issue des lectures privées et publiques */
+.store-launch-steps { list-style: none; padding: 0; margin: 0; max-width: 860px; }
+.store-launch-steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; padding-block: 24px; border-top: 1px solid var(--border); }
+.store-launch-number { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--secondary); font-weight: 700; }
+.store-launch-number svg { width: 22px; height: 22px; }
+.store-launch-steps [aria-current="step"] .store-launch-number { background: var(--primary); color: var(--foreground); }
+.launch-done .store-launch-number { background: var(--success); color: var(--inverse); }
+.store-launch-label { margin: 0 0 5px; font-size: 12px; color: var(--muted-foreground); }
+.store-launch-steps h2 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; }
+.store-launch-steps h2 + p { max-width: 680px; font-size: 14px; line-height: 1.65; color: var(--muted-foreground); }
+#galerie-entrepreneurs { scroll-margin-top: 16px; }
+@media (max-width: 600px) { .store-launch-steps > li { gap: 12px; } .store-launch-steps h2 { font-size: 23px; } .store-launch-steps a { min-height: 44px; white-space: normal; height: auto; } }
