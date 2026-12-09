@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the store creation confirmation route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/confirmation-boutique");
+
+    expect(matches.at(-1)?.routeId).toBe("/confirmation-boutique");
+  });
 });

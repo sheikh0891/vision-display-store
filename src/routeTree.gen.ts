@@ -17,6 +17,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BoutiquesRouteImport } from './routes/boutiques'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as ConditionsRouteImport } from './routes/conditions'
+import { Route as ConfirmationBoutiqueRouteImport } from './routes/confirmation-boutique'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreerBoutiqueRouteImport } from './routes/creer-boutique'
 import { Route as FavorisRouteImport } from './routes/favoris'
@@ -73,6 +74,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
 const ConditionsRoute = ConditionsRouteImport.update({
   id: '/conditions',
   path: '/conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmationBoutiqueRoute = ConfirmationBoutiqueRouteImport.update({
+  id: '/confirmation-boutique',
+  path: '/confirmation-boutique',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -170,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/boutiques': typeof BoutiquesRoute
   '/categories': typeof CategoriesRoute
   '/conditions': typeof ConditionsRoute
+  '/confirmation-boutique': typeof ConfirmationBoutiqueRoute
   '/contact': typeof ContactRoute
   '/creer-boutique': typeof CreerBoutiqueRoute
   '/favoris': typeof FavorisRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/boutiques': typeof BoutiquesRoute
   '/categories': typeof CategoriesRoute
   '/conditions': typeof ConditionsRoute
+  '/confirmation-boutique': typeof ConfirmationBoutiqueRoute
   '/contact': typeof ContactRoute
   '/creer-boutique': typeof CreerBoutiqueRoute
   '/favoris': typeof FavorisRoute
@@ -225,6 +233,7 @@ export interface FileRoutesById {
   '/boutiques': typeof BoutiquesRoute
   '/categories': typeof CategoriesRoute
   '/conditions': typeof ConditionsRoute
+  '/confirmation-boutique': typeof ConfirmationBoutiqueRoute
   '/contact': typeof ContactRoute
   '/creer-boutique': typeof CreerBoutiqueRoute
   '/favoris': typeof FavorisRoute
@@ -254,6 +263,7 @@ export interface FileRouteTypes {
     | '/boutiques'
     | '/categories'
     | '/conditions'
+    | '/confirmation-boutique'
     | '/contact'
     | '/creer-boutique'
     | '/favoris'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/boutiques'
     | '/categories'
     | '/conditions'
+    | '/confirmation-boutique'
     | '/contact'
     | '/creer-boutique'
     | '/favoris'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/boutiques'
     | '/categories'
     | '/conditions'
+    | '/confirmation-boutique'
     | '/contact'
     | '/creer-boutique'
     | '/favoris'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   BoutiquesRoute: typeof BoutiquesRoute
   CategoriesRoute: typeof CategoriesRoute
   ConditionsRoute: typeof ConditionsRoute
+  ConfirmationBoutiqueRoute: typeof ConfirmationBoutiqueRoute
   ContactRoute: typeof ContactRoute
   CreerBoutiqueRoute: typeof CreerBoutiqueRoute
   FavorisRoute: typeof FavorisRoute
@@ -411,6 +424,13 @@ declare module '@tanstack/react-router' {
       path: '/conditions'
       fullPath: '/conditions'
       preLoaderRoute: typeof ConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirmation-boutique': {
+      id: '/confirmation-boutique'
+      path: '/confirmation-boutique'
+      fullPath: '/confirmation-boutique'
+      preLoaderRoute: typeof ConfirmationBoutiqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -544,6 +564,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoutiquesRoute: BoutiquesRoute,
   CategoriesRoute: CategoriesRoute,
   ConditionsRoute: ConditionsRoute,
+  ConfirmationBoutiqueRoute: ConfirmationBoutiqueRoute,
   ContactRoute: ContactRoute,
   CreerBoutiqueRoute: CreerBoutiqueRoute,
   FavorisRoute: FavorisRoute,

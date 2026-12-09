@@ -1,4 +1,6 @@
 # TOUT∞SUITE ANNONCES
+- [x] Page `/confirmation-boutique` après enregistrement vérifié : prochaines étapes, rappel 0 FCFA sans paiement, rechargement et identifiant inconnu contrôlés ; parcours réel mobile réussi le 9 déc. 2026.
+- [ ] Supprimer le compte `confirmation-1796817061@example.com` et sa boutique en attente « Boutique Confirmation 1796817061 » (créés le 9 déc. 2026 pour vérifier la confirmation).
 - [x] Création de boutique gratuite : 0 FCFA, sans choix de formule, abonnement ou paiement ; anciens liens avec formule acceptés mais ignorés ; prévisions d’abonnements mises à zéro ; aucune migration ni modification des boutiques existantes.
 - [x] Tout Colis (code terminé, 11 tests ; parcours réel non vérifié tant que l’API n’est pas déployée) : demande d’expédition enregistrée dans D1, devis sur demande fixé depuis l’Administration (choix confirmé), acceptation/annulation par le client, suivi public par référence. Activation : migration 0012 + déploiement Worker + frontend.
 - [ ] Test de bout en bout `e2e/store-approval-notice.py` (notification de validation) : partie « en attente » réussie ; partie « validée » bloquée tant que l’utilisateur n’a pas validé « Boutique E2E 1796736939 » dans Administration › Boutiques. Ensuite : relancer le test, puis supprimer le compte `e2e-validation-1796736939@example.com` et sa boutique.
