@@ -57,3 +57,6 @@
 - [x] Alerte promotions : inscription sur l'appareil et message sur le site au retour du visiteur ; canal hors site (navigateur ou e-mail) en attente de la réponse du propriétaire.
 - [x] Alerte promotions par notification du navigateur (OneSignal) : inscription sur le site officiel et envoi automatique quand un produit devient une promotion.
 - [ ] Clé OneSignal « REST API Key » : la valeur enregistrée (25 caractères) est refusée par OneSignal (401) ; le propriétaire doit fournir la clé d'application commençant par os_v2_app_. Puis tester une vraie notification sur toutsuiteannonces.com après redéploiement.
+
+- [x] Adapter la grille et les cartes Promotions aux téléphones.
+- [x] Donner à la page Boutiques une présentation attrayante pour les entrepreneurs, avec création gratuite mise en valeur.

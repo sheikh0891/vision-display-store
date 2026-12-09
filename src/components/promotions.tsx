@@ -79,9 +79,9 @@ export function PromotionsPage() {
     <section className="container-site promo-offers" id="offres" aria-labelledby="offers-title">
       <div className="promo-offers-head">
         <div><p className="eyebrow">OFFRES DU MOMENT</p><h2 id="offers-title">Les promotions de nos boutiques</h2></div>
-        {all.length > 0 && <label className="text-sm">Trier par<select className="form-input ml-2 inline-block w-auto" value={sort} onChange={e => setSort(e.target.value as PromotionSort)}><option value="discount">Plus forte remise</option><option value="saving">Plus grosse économie</option><option value="price">Prix le plus bas</option></select></label>}
+        {all.length > 0 && <label className="promo-sort">Trier par<select className="form-input" value={sort} onChange={e => setSort(e.target.value as PromotionSort)}><option value="discount">Plus forte remise</option><option value="saving">Plus grosse économie</option><option value="price">Prix le plus bas</option></select></label>}
       </div>
-      {categories.length > 1 && <div className="promo-chips" role="group" aria-label="Filtrer par catégorie">{['', ...categories].map(name => <button key={name || 'all'} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>{name || 'Toutes'}</button>)}</div>}
+      {categories.length > 1 && <div className="promo-chips" role="group" aria-label="Filtrer par catégorie">{['', ...categories].map(name => <Button variant="outline" key={name || 'all'} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>{name || 'Toutes'}</Button>)}</div>}
       {offers.length > 0
         ? <div className="products-grid promo-grid">{offers.map(product => <TiltCard key={product.id}><ProductCard product={product}/></TiltCard>)}</div>
         : <div className="promo-empty"><BadgePercent aria-hidden="true"/><h3>Aucune promotion en cours</h3><p>Les boutiques n’affichent pas de prix barré pour le moment. Revenez bientôt ou parcourez tous les produits.</p><Button asChild><Link to="/boutiques">Explorer les boutiques <ArrowRight/></Link></Button></div>}

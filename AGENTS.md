@@ -34,3 +34,5 @@
 - A refused store request is stored as the non-public suspended status plus a refusal date and exposed as a distinct status by Worker reads, so the public catalog filter never needs to change; request tracking derives only from the owner-scoped seller stores read.
 - TOUT COLIS testimonials live in D1 behind admin-checked Worker routes (parcel-reviews.ts); the public route returns published rows only and the page hides the section when none are returned, so no placeholder or unverified review is ever shown to visitors.
 - Promotion alerts are an on-device subscription (no personal data) plus optional browser push; a push is sent only from the seller product save, when a product becomes a live promotion in an active store, deduplicated in a server-only table, and a push failure never fails the save. Never show the push as enabled unless the browser granted permission.
+
+- Keep the entrepreneur invitation on the store directory page in a focused presentation component; directory search and catalog results stay connected to real store data.
