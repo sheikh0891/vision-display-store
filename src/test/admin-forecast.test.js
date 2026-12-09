@@ -18,7 +18,8 @@ describe('prévisions financières', () => {
     session.role = 'admin'
     const r = await readAdminForecast()
     expect(r.status).toBe(200)
-    expect(r.forecast.rows.at(-1)).toEqual(['Revenus totaux', '58,75 M', '223 M', '535 M'])
+    expect(r.forecast.rows).toContainEqual(['Abonnements boutiques', '0', '0', '0'])
+    expect(r.forecast.rows.at(-1)).toEqual(['Revenus totaux', '28,75 M', '103 M', '235 M'])
   })
   it('are refused to an ordinary account (403) and to a visitor (401)', async () => {
     session.role = 'user'

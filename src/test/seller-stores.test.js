@@ -9,7 +9,7 @@ vi.mock('@/lib/d1-session.server', () => {
 import { createSellerStore, checkStoreDirectory } from '@/lib/seller-stores.functions'
 import { storeApplicationInput } from '@/lib/seller-stores-schema'
 
-const application = { name: 'Boutique Test', slug: 'boutique-test', description: 'Produits du vendeur', category: 'Mode', plan: 'starter' }
+const application = { name: 'Boutique Test', slug: 'boutique-test', description: 'Produits du vendeur', category: 'Mode' }
 const store = { id: 'store-test', name: application.name, slug: application.slug, status: 'pending' }
 beforeEach(() => {
   state.signedIn = true; state.stores = [store]
@@ -33,6 +33,9 @@ describe('parcours boutique vendeur', () => {
   })
   it('rejects an arbitrary publication status in application data', () => {
     expect(storeApplicationInput.safeParse({ ...application, status: 'active' }).success).toBe(false)
+  })
+  it('rejects paid plans, prices and payment fields from store creation', () => {
+    expect(storeApplicationInput.safeParse({ ...application, plan: 'premium', price: 20000, payment: true }).success).toBe(false)
   })
   it('refuses checking another seller’s store', async () => {
     expect(await checkStoreDirectory({ data: { id: 'other-store' } })).toMatchObject({ visible: false, error: 'Vous ne gérez pas cette boutique.' })

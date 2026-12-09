@@ -5,7 +5,6 @@ export const storeApplicationInput = z.object({
   slug: z.string().trim().min(2).max(64).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   description: z.string().trim().min(10).max(2000),
   category: z.string().trim().min(1).max(80),
-  plan: z.enum(['starter', 'pro', 'premium']),
 }).strict()
 
 export function storeSlug(name: string) {
