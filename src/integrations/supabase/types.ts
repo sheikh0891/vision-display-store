@@ -28,6 +28,7 @@ export type Database = {
           tags: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -53,6 +54,22 @@ export type Database = {
           specifications?: string[]
           tags?: string[]
           title?: string
+        }
+        Relationships: []
+      }
+      promotion_alerts_sent: {
+        Row: {
+          product_id: string
+          sent_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          product_id: string
+          sent_at?: string
+        }
+        Update: {
+          product_id?: string
+          sent_at?: string
         }
         Relationships: []
       }

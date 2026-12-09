@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, BadgePercent, Package, Store, Tag, Truck } from 'lucide-react'
 import { Button } from './ui/button'
 import { ProductCard } from './marketplace'
+import { PromotionAlertSignup } from './promotion-alerts'
 import { useMarket } from '@/lib/market-context'
 import { formatMoney } from '@/lib/catalog'
 import { promotionCategories, promotionOffers, type PromotionSort } from '@/lib/promotions'
@@ -85,6 +86,8 @@ export function PromotionsPage() {
         ? <div className="products-grid promo-grid">{offers.map(product => <TiltCard key={product.id}><ProductCard product={product}/></TiltCard>)}</div>
         : <div className="promo-empty"><BadgePercent aria-hidden="true"/><h3>Aucune promotion en cours</h3><p>Les boutiques n’affichent pas de prix barré pour le moment. Revenez bientôt ou parcourez tous les produits.</p><Button asChild><Link to="/boutiques">Explorer les boutiques <ArrowRight/></Link></Button></div>}
     </section>
+
+    <PromotionAlertSignup />
 
     <section className="container-site promo-banners" aria-label="À découvrir">
       <Link to="/creer-boutique" className="promo-banner"><img src={shopBanner} alt="" loading="lazy" width={1600} height={900}/><span className="promo-banner-body"><span className="promo-banner-kicker">VENDEURS</span><strong>Votre boutique, 0 FCFA</strong><span>Créez-la gratuitement et affichez vos propres promotions.</span><em>Créer ma boutique <ArrowRight/></em></span></Link>

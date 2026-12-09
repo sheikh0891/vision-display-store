@@ -13,6 +13,7 @@ import { productImageUrl } from '@/lib/api-client'
 import { useD1Favorites } from '@/hooks/use-d1-favorites'
 import { useSavedProducts } from '@/lib/saved-products'
 import { StoreApprovalNotice } from '@/components/store-approval-notice'
+import { PromotionAlertNotice } from '@/components/promotion-alerts'
 
 import { MarketContext, useMarket } from '@/lib/market-context'
 export function Brand() { return <span className="brand"><span className="brand-main">TOUT<span className="brand-infinity">∞</span>SUITE</span><span className="brand-sub">ANNONCES</span></span> }
@@ -36,7 +37,7 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
     setMessage(`${product.name} ajouté au panier`)
   }
   return <MarketContext.Provider value={{ favoriteState, products, shops, cart, favorites, add, toggle: id => { if (!d1.products.some(p => p.id === id)) { setMessage('Les favoris D1 sont disponibles uniquement pour les produits enregistrés dans D1.'); return } void favoriteState.toggle(id) }, update: (index, quantity) => setCart(current => current.map((item, i) => i === index ? { ...item, quantity: Math.max(1, Math.min(products.find(p => p.id === item.id)?.stock ?? 1, quantity)) } : item)), remove: index => setCart(current => current.filter((_, i) => i !== index)), openProduct: setSelected, notify: setMessage }}>
-    <Header /><StoreApprovalNotice userId={favoriteState.user?.id} />{favoriteState.error && <div role="alert" className="container-site notice my-3">{favoriteState.error}</div>}{children}<Footer />
+    <Header /><StoreApprovalNotice userId={favoriteState.user?.id} /><PromotionAlertNotice />{favoriteState.error && <div role="alert" className="container-site notice my-3">{favoriteState.error}</div>}{children}<Footer />
     <Dialog open={Boolean(selected)} onOpenChange={open => { if (!open) setSelected(null) }}><DialogContent className="max-w-3xl"><DialogTitle>{selected?.name}</DialogTitle><DialogDescription>Collection {selected?.store} · Dakar</DialogDescription>{selected && <ProductDetail product={selected} onAdded={() => setSelected(null)} />}</DialogContent></Dialog>
     {message && <div role="status" className="fixed bottom-5 left-1/2 z-50 flex max-w-[calc(100%-28px)] -translate-x-1/2 items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm shadow-lg"><Check className="size-4 shrink-0 text-success"/><span>{message}</span><Button variant="ghost" size="icon" aria-label="Fermer la notification" onClick={() => setMessage('')}><X/></Button></div>}
   </MarketContext.Provider>

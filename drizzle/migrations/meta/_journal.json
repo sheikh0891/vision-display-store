@@ -15,6 +15,13 @@
       "when": 1794583973259,
       "tag": "0001_restrict_products_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796818788840,
+      "tag": "0002_promotion_alerts_sent",
+      "breakpoints": true
     }
   ]
 }
