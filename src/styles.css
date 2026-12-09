@@ -487,6 +487,23 @@
   .promo-banners { grid-template-columns: 1fr; gap: 16px; }
   .promo-banner { aspect-ratio: 16 / 10; }
 }
+@media (max-width: 600px) {
+  .promo-hero-grid { padding-block: 30px 18px; gap: 16px; }
+  .promo-hero-text { min-width: 0; }
+  .promo-hero h1 { max-width: 360px; font-size: 48px; line-height: 1.04; letter-spacing: 0; text-wrap: balance; }
+  .promo-hero h1 em { display: inline-block; margin-top: 8px; }
+  .promo-hero .colis-kicker { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; margin-bottom: 16px; font-size: 11px; letter-spacing: 0; }
+  .promo-hero .colis-kicker span { width: 24px; }
+  .promo-lead { margin-block: 18px 22px; font-size: 15px; line-height: 1.6; }
+  .promo-hero .colis-cta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .promo-hero .colis-cta > a { width: 100%; min-height: 48px; justify-content: center; }
+  .promo-hero .colis-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; padding-top: 16px; }
+  .promo-hero .colis-proof li { min-width: 0; }
+  .promo-stage { height: 280px; }
+}
+@media (max-width: 359px) {
+  .promo-hero h1 { font-size: 40px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .promo-cube, .promo-ring, .promo-float, .promo-ticker > div { animation: none; }
   .promo-cube { transform: rotateX(-18deg) rotateY(32deg); }
