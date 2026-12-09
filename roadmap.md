@@ -55,4 +55,5 @@
 - [x] Photos d'annonces : affichage agrandi sans recadrage depuis les cartes et galerie avec navigation sur la page détail (vérifié ordinateur et téléphone).
 - [x] Bannière d'accueil : décor animé des fêtes de décembre (neige, sapins, défilé d'articles) — à retirer après les fêtes sur demande.
 - [x] Alerte promotions : inscription sur l'appareil et message sur le site au retour du visiteur ; canal hors site (navigateur ou e-mail) en attente de la réponse du propriétaire.
-- [ ] Alerte promotions par notification du navigateur (choix du propriétaire, 9 déc. 2026) : inscription OneSignal, envoi automatique à la parution d'une promotion ; identifiant d'application et clé OneSignal à fournir par le propriétaire.
+- [x] Alerte promotions par notification du navigateur (OneSignal) : inscription sur le site officiel et envoi automatique quand un produit devient une promotion.
+- [ ] Clé OneSignal « REST API Key » : la valeur enregistrée (25 caractères) est refusée par OneSignal (401) ; le propriétaire doit fournir la clé d'application commençant par os_v2_app_. Puis tester une vraie notification sur toutsuiteannonces.com après redéploiement.
