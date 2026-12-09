@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, BadgePercent, BellOff, BellRing, CheckCircle2, X } from 'lucide-react'
 import { Button } from './ui/button'
 import { useMarket } from '@/lib/market-context'
+import { disablePromotionPush, enablePromotionPush, pushConfigured, type PushResult } from '@/lib/onesignal'
 import { acknowledgeAlert, newPromotions, saveAlert, subscribeAlert, usePromotionAlert } from '@/lib/promotion-alerts'
 
 /** Encadré d'inscription à l'alerte, sur la page Promotions. */
@@ -10,20 +11,42 @@ export function PromotionAlertSignup() {
   const { products } = useMarket()
   const alert = usePromotionAlert()
   const [failed, setFailed] = useState(false)
-  const toggle = (subscribe: boolean) => setFailed(!saveAlert(subscribe ? subscribeAlert(products) : null))
+  const [busy, setBusy] = useState(false)
+  const [push, setPush] = useState<PushResult | null>(null)
+  const subscribe = async () => {
+    setBusy(true)
+    // La demande d'autorisation part du clic ; l'alerte sur le site est enregistrée même si le navigateur refuse.
+    const result = pushConfigured() ? await enablePromotionPush() : null
+    setPush(result)
+    setFailed(!saveAlert({ ...subscribeAlert(products), push: result === 'enabled' }))
+    setBusy(false)
+  }
+  const unsubscribe = async () => {
+    setBusy(true)
+    if (alert.push) await disablePromotionPush()
+    setPush(null)
+    setFailed(!saveAlert(null))
+    setBusy(false)
+  }
   return <section className="container-site" aria-labelledby="promo-alert-title">
     <div className="promo-alert">
       <span className="promo-alert-icon" aria-hidden="true">{alert.subscribed ? <CheckCircle2/> : <BellRing/>}</span>
       <div className="promo-alert-text">
         <h2 id="promo-alert-title">{alert.subscribed ? 'Alerte promotions activée' : 'Ne manquez aucune promotion'}</h2>
         <p role="status">{alert.subscribed
-          ? 'Dès qu’une nouvelle offre est publiée, un message vous l’annonce en haut du site lors de votre prochaine visite sur cet appareil.'
-          : 'Activez l’alerte : dès qu’une boutique publie une nouvelle offre, un message vous l’annonce en haut du site à votre prochaine visite. Gratuit, sans compte ni adresse e-mail.'}</p>
+          ? alert.push
+            ? 'Dès qu’une boutique publie une nouvelle offre, vous recevez une notification sur cet appareil, même si le site est fermé.'
+            : 'Dès qu’une nouvelle offre est publiée, un message vous l’annonce en haut du site lors de votre prochaine visite sur cet appareil.'
+          : pushConfigured()
+            ? 'Activez l’alerte : dès qu’une boutique publie une nouvelle offre, vous recevez une notification sur cet appareil. Gratuit, sans compte ni adresse e-mail.'
+            : 'Activez l’alerte : dès qu’une boutique publie une nouvelle offre, un message vous l’annonce en haut du site à votre prochaine visite. Gratuit, sans compte ni adresse e-mail.'}</p>
+        {alert.subscribed && !alert.push && push === 'denied' && <p className="promo-alert-note">Les notifications sont bloquées par votre navigateur. Autorisez-les dans ses réglages, puis réactivez l’alerte pour être prévenu même site fermé.</p>}
+        {alert.subscribed && !alert.push && push === 'unavailable' && <p className="promo-alert-note">Les notifications ne sont pas disponibles sur ce navigateur : l’alerte s’affichera sur le site.</p>}
         {failed && <p role="alert" className="promo-alert-error">Votre navigateur bloque l’enregistrement sur cet appareil (navigation privée ?). L’alerte n’a pas pu être modifiée.</p>}
       </div>
       {alert.subscribed
-        ? <Button variant="outline" onClick={() => toggle(false)}><BellOff/>Désactiver l’alerte</Button>
-        : <Button size="lg" onClick={() => toggle(true)}><BellRing/>M’alerter des nouvelles promotions</Button>}
+        ? <Button variant="outline" disabled={busy} onClick={() => void unsubscribe()}><BellOff/>Désactiver l’alerte</Button>
+        : <Button size="lg" disabled={busy} onClick={() => void subscribe()}><BellRing/>M’alerter des nouvelles promotions</Button>}
     </div>
   </section>
 }

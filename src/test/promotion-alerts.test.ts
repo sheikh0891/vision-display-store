@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { products, type Product } from '@/lib/catalog'
 import { acknowledgeAlert, newPromotions, parseAlert, subscribeAlert } from '@/lib/promotion-alerts'
+import { becamePromotion } from '@/lib/promotions'
+import { promotionPushMessage } from '@/lib/promotion-push.server'
 
 const base = products[0]!
 const make = (id: string, price: number, oldPrice: number, discount: number): Product => ({ ...base, id, price, oldPrice, discount }) as Product
@@ -25,5 +27,27 @@ describe('alerte promotions', () => {
     const read = acknowledgeAlert(later, subscribeAlert(online))
     expect(newPromotions(later, read)).toEqual([])
     expect(newPromotions(later, parseAlert(JSON.stringify(read)))).toEqual([])
+  })
+})
+
+
+
+
+describe('envoi de la notification de promotion', () => {
+  const offer = { status: 'published', price: 8000, old_price: 10000 }
+  it('is sent when a published product gains a crossed-out price above its price', () => {
+    expect(becamePromotion(undefined, offer)).toBe(true)
+    expect(becamePromotion({ status: 'published', price: 10000, old_price: null }, offer)).toBe(true)
+    expect(becamePromotion({ ...offer, status: 'draft' }, offer)).toBe(true)
+  })
+  it('is not sent for a draft, a product without a real discount, or an edit of an offer already online', () => {
+    expect(becamePromotion(undefined, { ...offer, status: 'draft' })).toBe(false)
+    expect(becamePromotion(undefined, { status: 'published', price: 10000, old_price: 10000 })).toBe(false)
+    expect(becamePromotion(offer, { ...offer, price: 7000 })).toBe(false)
+  })
+  it('announces only the real name, price and discount of the product', () => {
+    const message = promotionPushMessage({ id: 'p', name: 'Robe wax', price: 8000, old_price: 10000 })
+    expect(message.heading).toBe('Nouvelle promotion : −20 %')
+    expect(message.content.replace(/\s/g, ' ')).toBe('Robe wax à 8 000 FCFA au lieu de 10 000 FCFA.')
   })
 })

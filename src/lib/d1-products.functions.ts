@@ -10,6 +10,8 @@ import {
   type SellerStore,
 } from './d1-products-schema'
 import { d1BaseUrl, productSchema } from './d1-schema'
+import { becamePromotion } from './promotions'
+import { notifyNewPromotion } from './promotion-push.server'
 
 const message = (e: unknown) =>
   e instanceof D1AccessError
@@ -138,8 +140,11 @@ export const saveSellerProduct = createServerFn({ method: 'POST' })
 
       /* Vérification du propriétaire */
 
+      let before: SellerProduct | undefined
+
       if (data.id) {
         const products = await myProducts(token)
+        before = products.find(p => p.id === data.id)
 
         if (
           !products.some(
@@ -222,6 +227,18 @@ export const saveSellerProduct = createServerFn({ method: 'POST' })
         (persisted.category_id ?? null) !== data.product.category_id
       ) {
         throw new Error('Product not persisted')
+      }
+
+      /* Alerte promotions : seulement quand le produit devient une offre publique.
+         Un échec d'alerte ne doit jamais faire échouer l'enregistrement du vendeur. */
+
+      if (becamePromotion(before, persisted)) {
+        try {
+          const store = await ownedStore(token, data.product.store_id)
+          if (store.status === 'active') await notifyNewPromotion(persisted)
+        } catch (error) {
+          console.error('Alerte promotions:', error)
+        }
       }
 
       return { id: resultId, error: null }

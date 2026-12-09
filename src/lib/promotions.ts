@@ -15,3 +15,9 @@ export function promotionOffers(products: Product[], options: { category?: strin
 }
 
 export const promotionCategories = (products: Product[]) => [...new Set(products.filter(isPromotion).map(product => product.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'))
+
+type SavedOffer = { status: string; price: number; old_price?: number | null | undefined }
+/** Une offre est en ligne quand le produit est publié avec un prix barré supérieur au prix actuel. */
+export const isLivePromotion = (product: SavedOffer | undefined) => Boolean(product && product.status === 'published' && (product.old_price ?? 0) > product.price)
+/** Une alerte ne part que lorsqu'un produit devient une promotion, jamais pour une simple modification d'une offre déjà en ligne. */
+export const becamePromotion = (before: SavedOffer | undefined, after: SavedOffer | undefined) => isLivePromotion(after) && !isLivePromotion(before)

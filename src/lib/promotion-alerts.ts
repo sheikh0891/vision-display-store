@@ -3,7 +3,7 @@ import type { Product } from './catalog'
 import { isPromotion } from './promotions'
 
 /** Inscription à l'alerte promotions, propre à l'appareil : aucune donnée personnelle n'est collectée. */
-export type PromotionAlert = { subscribed: boolean; seen: string[] }
+export type PromotionAlert = { subscribed: boolean; seen: string[]; /** Notifications du navigateur réellement acceptées sur cet appareil. */ push?: boolean }
 
 const KEY = 'toutsuite-promo-alert'
 const EVENT = 'toutsuite-promo-alert'
@@ -29,7 +29,7 @@ export function parseAlert(raw: string | null): PromotionAlert {
   try {
     const value = JSON.parse(raw) as { subscribed?: unknown; seen?: unknown }
     if (value.subscribed !== true) return OFF
-    return { subscribed: true, seen: Array.isArray(value.seen) ? value.seen.filter((id): id is string => typeof id === 'string') : [] }
+    return { subscribed: true, seen: Array.isArray(value.seen) ? value.seen.filter((id): id is string => typeof id === 'string') : [], push: (value as { push?: unknown }).push === true }
   } catch { return OFF }
 }
 
