@@ -1,4 +1,5 @@
 # TOUT∞SUITE ANNONCES
+- [x] Page Promotions en présentation publicitaire avec animations 3D (cube et anneau animés, cartes flottantes, inclinaison au survol), tri, filtre par catégorie et deux bannières ; uniquement les vrais prix barrés des boutiques. Aucune promotion réelle dans le catalogue le 9 déc. 2026 : cartes flottantes vérifiées avec des produits injectés pour le test seulement.
 - [x] Témoignages Tout Colis gérés dans Administration › Tout Colis (ajouter, modifier, publier, retirer, supprimer) ; la page n’affiche que les témoignages publiés et masque la section sinon ; les exemples fictifs sont retirés. Activation : migration 0014 + déploiement Worker + frontend ; parcours réel non vérifié avant ce déploiement.
 - [x] Page Tout Colis en présentation publicitaire (grande photo, accroche, étapes, deux visuels Sénégal / international) sans promesse de délai ni de prix ; vérifiée à 1175 et 390 px.
 - [x] Suivi de la demande de boutique dans Mon compte (« Mes demandes de boutique »), sur la confirmation et dans Mes boutiques ; décision « Refusée » ajoutée à Administration › Boutiques (migration 0013 + déploiement Worker requis pour le refus et les dates).

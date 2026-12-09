@@ -403,3 +403,85 @@
 .colis-reviews footer strong { display: block; font-size: 15px; }
 .colis-reviews footer div span { font-size: 13px; color: var(--muted-foreground); }
 @media (max-width: 860px) { .colis-reviews { margin-top: 36px; } .colis-reviews ul { grid-template-columns: 1fr; gap: 14px; } }
+
+/* PROMOTIONS — présentation publicitaire et animations 3D (CSS uniquement) */
+.promo-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--inverse); }
+.promo-hero-glow { position: absolute; inset: 0; background: radial-gradient(60% 80% at 78% 45%, color-mix(in oklch, var(--primary) 30%, transparent) 0%, transparent 62%), radial-gradient(40% 60% at 8% 100%, color-mix(in oklch, var(--primary) 12%, transparent) 0%, transparent 70%); }
+.promo-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 32px; min-height: 560px; padding-block: 56px; }
+.promo-hero h1 { margin: 0; font-size: clamp(44px, 6vw, 88px); line-height: .92; font-weight: 700; text-transform: uppercase; }
+.promo-hero h1 em { font-style: normal; color: var(--primary); }
+.promo-lead { max-width: 480px; margin: 22px 0 28px; font-size: 17px; line-height: 1.55; color: color-mix(in oklch, var(--inverse) 86%, transparent); }
+.promo-stage { --tilt-x: 0deg; --tilt-y: 0deg; position: relative; height: 460px; perspective: 1100px; }
+.promo-scene { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform .25s ease-out; }
+.promo-ring { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; border: 2px solid color-mix(in oklch, var(--primary) 55%, transparent); border-radius: 50%; transform: rotateX(72deg) translateZ(-40px); box-shadow: 0 0 60px color-mix(in oklch, var(--primary) 30%, transparent), inset 0 0 60px color-mix(in oklch, var(--primary) 18%, transparent); animation: promo-ring 14s linear infinite; }
+.promo-cube { --s: 130px; position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); transform-style: preserve-3d; animation: promo-cube 16s linear infinite; }
+.promo-cube span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 1px solid color-mix(in oklch, var(--ink) 35%, transparent); background: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 62%, var(--ink))); color: var(--ink); font-family: var(--font-display); font-size: 74px; font-weight: 700; backface-visibility: hidden; }
+.promo-cube span:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.promo-cube span:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.promo-cube span:nth-child(3) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.promo-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.promo-cube span:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.promo-cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.promo-float { position: absolute; display: block; width: 190px; overflow: hidden; border: 1px solid color-mix(in oklch, var(--inverse) 22%, transparent); border-radius: 10px; background: var(--card); color: var(--foreground); box-shadow: 0 30px 60px color-mix(in oklch, var(--ink) 70%, transparent); animation: promo-float 7s ease-in-out infinite; }
+.promo-float img, .promo-float > svg { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.promo-float-1 { --rest: translate3d(0, 0, 150px) rotateY(-16deg); left: 4%; top: 8%; }
+.promo-float-2 { --rest: translate3d(0, 0, 90px) rotateY(18deg); right: 2%; top: 22%; animation-delay: -2.3s; }
+.promo-float-3 { --rest: translate3d(0, 0, 200px) rotateY(-6deg) rotateX(6deg); left: 30%; bottom: 0; width: 170px; animation-delay: -4.6s; }
+.promo-float-badge { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 4px; background: var(--primary); font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+.promo-float-info { display: block; padding: 10px 12px 12px; }
+.promo-float-info strong { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.promo-float-info span { display: block; overflow: hidden; font-size: 12px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
+.promo-float-info s { margin-left: 3px; font-size: 11px; font-weight: 400; color: var(--muted-foreground); }
+@keyframes promo-cube { from { transform: rotateX(-18deg) rotateY(0deg); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+@keyframes promo-ring { from { transform: rotateX(72deg) translateZ(-40px) rotateZ(0deg) scale(1); } 50% { transform: rotateX(72deg) translateZ(-40px) rotateZ(180deg) scale(1.06); } to { transform: rotateX(72deg) translateZ(-40px) rotateZ(360deg) scale(1); } }
+@keyframes promo-float { 0%, 100% { transform: var(--rest) translateY(0); } 50% { transform: var(--rest) translateY(-16px); } }
+.promo-ticker { overflow: hidden; background: var(--primary); color: var(--foreground); }
+.promo-ticker > div { display: flex; width: max-content; animation: promo-ticker 36s linear infinite; }
+.promo-ticker span { display: flex; }
+.promo-ticker i { display: inline-flex; align-items: center; gap: 22px; padding: 13px 0 13px 22px; font-family: var(--font-display); font-size: 18px; font-style: normal; font-weight: 700; letter-spacing: 1.5px; white-space: nowrap; }
+.promo-ticker svg { width: 16px; height: 16px; }
+@keyframes promo-ticker { to { transform: translateX(-50%); } }
+.promo-offers { padding-block: 48px 16px; scroll-margin-top: 8px; }
+.promo-offers-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+.promo-offers-head h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1; text-transform: uppercase; }
+.promo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.promo-chips button { min-height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); font-size: 13px; font-weight: 600; transition: background .2s, border-color .2s; }
+.promo-chips button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--primary); }
+.promo-grid { perspective: 1400px; }
+.promo-tilt { --tilt-x: 0deg; --tilt-y: 0deg; transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-style: preserve-3d; transition: transform .2s ease-out, box-shadow .2s; border-radius: 6px; }
+.promo-tilt:hover { box-shadow: 0 22px 40px color-mix(in oklch, var(--ink) 18%, transparent); z-index: 1; }
+.promo-tilt .product-discount { background: var(--ink); color: var(--primary); font-size: 12px; padding: 4px 8px; }
+.promo-empty { padding: 56px 20px; border: 1px dashed var(--border); border-radius: 8px; text-align: center; }
+.promo-empty > svg { width: 52px; height: 52px; margin: 0 auto 14px; color: var(--primary); }
+.promo-empty h3 { margin: 0 0 8px; font-size: 28px; }
+.promo-empty p { max-width: 440px; margin: 0 auto 20px; font-size: 14px; color: var(--muted-foreground); }
+.promo-banners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-block: 36px 56px; }
+.promo-banner { position: relative; display: block; overflow: hidden; border-radius: 8px; background: var(--ink); aspect-ratio: 16 / 8; color: var(--inverse); }
+.promo-banner img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.promo-banner:hover img { transform: scale(1.05); }
+.promo-banner-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 26px; background: linear-gradient(90deg, color-mix(in oklch, var(--ink) 92%, transparent) 0%, color-mix(in oklch, var(--ink) 60%, transparent) 55%, transparent 100%); }
+.promo-banner-kicker { font-size: 11px; font-weight: 600; letter-spacing: 3px; color: var(--primary); }
+.promo-banner strong { font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); line-height: 1.05; text-transform: uppercase; }
+.promo-banner-body > span:not(.promo-banner-kicker) { max-width: 330px; font-size: 14px; color: color-mix(in oklch, var(--inverse) 86%, transparent); }
+.promo-banner em { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 10px; padding: 9px 16px; border-radius: 6px; background: var(--primary); color: var(--foreground); font-size: 13px; font-style: normal; font-weight: 700; }
+.promo-banner em svg { width: 16px; height: 16px; }
+@media (max-width: 960px) {
+  .promo-hero-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 44px 28px; gap: 8px; }
+  .promo-stage { height: 340px; max-width: 420px; width: 100%; margin-inline: auto; }
+  .promo-ring { width: 280px; height: 280px; margin: -140px 0 0 -140px; }
+  .promo-cube { --s: 92px; }
+  .promo-cube span { font-size: 52px; }
+  .promo-float { width: 136px; }
+  .promo-float-3 { width: 124px; }
+  .promo-float-1 { --rest: translate3d(0, 0, 60px) rotateY(-14deg); left: 0; }
+  .promo-float-2 { --rest: translate3d(0, 0, 30px) rotateY(14deg); right: 0; }
+  .promo-float-3 { --rest: translate3d(0, 0, 80px) rotateY(-5deg); }
+  .promo-banners { grid-template-columns: 1fr; gap: 16px; }
+  .promo-banner { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-cube, .promo-ring, .promo-float, .promo-ticker > div { animation: none; }
+  .promo-cube { transform: rotateX(-18deg) rotateY(32deg); }
+  .promo-float { transform: var(--rest); }
+  .promo-scene, .promo-tilt { transform: none; }
+}
