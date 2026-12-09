@@ -4,9 +4,10 @@ import doorstepImage from '@/assets/tout-colis-doorstep.jpg'
 import internationalImage from '@/assets/tout-colis-international.jpg'
 import { Link } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
-import { CheckCircle2, MapPin, Package, RefreshCw, Search, Send, Truck } from 'lucide-react'
+import { CheckCircle2, MapPin, Package, Quote, RefreshCw, Search, Send, Star, Truck } from 'lucide-react'
 import { Button } from './ui/button'
 import { useMarket } from '@/lib/market-context'
+import { parcelReviews } from '@/lib/tout-colis-reviews'
 import { formatMoney } from '@/lib/catalog'
 import { createParcel, readMyParcels, respondToParcel, trackParcel, type ParcelListStatus } from '@/lib/parcels.functions'
 import { formatWeight, parcelInput, parcelStatusLabels, PARCEL_REFERENCE, type Parcel, type ParcelStatus, type TrackedParcel } from '@/lib/parcels-schema'
@@ -142,6 +143,18 @@ export function ToutColisPage() {
     <section className="container-site colis-showcase" aria-label="Nos expéditions">
       <figure><img src={doorstepImage} alt="Livreur remettant un colis à une cliente devant chez elle" width={1472} height={1104} loading="lazy"/><figcaption><span>AU SÉNÉGAL</span><strong>De la main à la main</strong><p>De Dakar aux régions, votre colis est remis à son destinataire.</p></figcaption></figure>
       <figure><img src={internationalImage} alt="Colis prêts à être chargés dans un avion-cargo" width={1472} height={1104} loading="lazy"/><figcaption><span>À L’INTERNATIONAL</span><strong>Le monde à portée de colis</strong><p>Indiquez le pays de destination : votre devis en tient compte.</p></figcaption></figure>
+    </section>
+
+    <section className="container-site colis-reviews" aria-labelledby="reviews-title">
+      <div className="colis-reviews-head"><p className="colis-kicker"><span/>AVIS CLIENTS</p><h2 id="reviews-title">Ils nous confient leurs colis</h2></div>
+      <ul>{parcelReviews.map((review, index) => <li key={index} className={review.example ? 'is-example' : undefined}>
+        <Quote className="colis-review-quote" aria-hidden="true"/>
+        {review.example
+          ? <span className="colis-review-tag">Exemple — à remplacer par un vrai avis</span>
+          : <span className="colis-review-stars" role="img" aria-label={`Note : ${review.rating} sur 5`}>{Array.from({ length: 5 }, (_, star) => <Star key={star} className={star < review.rating ? 'is-on' : undefined} aria-hidden="true"/>)}</span>}
+        <blockquote>{review.text}</blockquote>
+        <footer><span className="colis-review-avatar" aria-hidden="true">{review.name.charAt(0)}</span><div><strong>{review.name}</strong><span>{review.city} · {review.route}</span></div></footer>
+      </li>)}</ul>
     </section>
 
     <div className="container-site page-main colis-service" id="demande">
