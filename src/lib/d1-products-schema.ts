@@ -51,7 +51,9 @@ export const sellerCounts = (products: SellerProduct[]) => ({
 })
 
 export const sellerStoreSchema = storeSchema.extend({
-  status: z.enum(['pending', 'active', 'suspended']),
+  status: z.enum(['pending', 'active', 'suspended', 'rejected']),
+  created_at: z.string().nullish(),
+  updated_at: z.string().nullish(),
 })
 
 export type SellerProduct = z.infer<typeof sellerProductSchema>

@@ -21,6 +21,7 @@ import type { ReactNode } from 'react'
 import cover from '@/assets/profile-cover.jpg'
 import { AvatarUpload, ProfileForm } from './profile-editor'
 import { PasswordChangeForm } from './password-change-form'
+import { StoreRequestsPanel } from './store-request-status'
 import { readAvatar } from '@/lib/profile.functions'
 import {
   loginD1,
@@ -603,6 +604,8 @@ function ProfileCard({
               ),
             )}
           </div>
+
+          <StoreRequestsPanel />
         </section>
       </div>
     </div>

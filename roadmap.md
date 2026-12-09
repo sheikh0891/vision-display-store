@@ -1,4 +1,6 @@
 # TOUT∞SUITE ANNONCES
+- [x] Suivi de la demande de boutique dans Mon compte (« Mes demandes de boutique »), sur la confirmation et dans Mes boutiques ; décision « Refusée » ajoutée à Administration › Boutiques (migration 0013 + déploiement Worker requis pour le refus et les dates).
+- [ ] E-mail au créateur quand sa boutique est validée ou refusée (demandé le 9 déc. 2026) : bloqué tant qu’aucun domaine d’envoi n’est relié au projet ; ensuite, créer les deux modèles et envoyer depuis la fonction serveur d’administration après confirmation du Worker (qui renvoie déjà le nom et l’e-mail du propriétaire).
 - [x] Page `/confirmation-boutique` après enregistrement vérifié : prochaines étapes, rappel 0 FCFA sans paiement, rechargement et identifiant inconnu contrôlés ; parcours réel mobile réussi le 9 déc. 2026.
 - [ ] Supprimer le compte `confirmation-1796817061@example.com` et sa boutique en attente « Boutique Confirmation 1796817061 » (créés le 9 déc. 2026 pour vérifier la confirmation).
 - [x] Création de boutique gratuite : 0 FCFA, sans choix de formule, abonnement ou paiement ; anciens liens avec formule acceptés mais ignorés ; prévisions d’abonnements mises à zéro ; aucune migration ni modification des boutiques existantes.

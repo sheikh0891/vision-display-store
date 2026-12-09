@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Clock, Bell, Store, Package } from 'lucide-re
 import { Button } from './ui/button'
 import { useMarket } from '@/lib/market-context'
 import { readSellerStores } from '@/lib/d1-products.functions'
+import { StoreRequestTracker } from './store-request-status'
 import type { SellerStore } from '@/lib/d1-products-schema'
 
 export function StoreCreationConfirmation({ id }: { id?: string }) {
@@ -47,7 +48,9 @@ export function StoreCreationConfirmation({ id }: { id?: string }) {
     ? 'Votre boutique est enregistrée et en attente de validation administrative. Elle n’est pas encore publique.'
     : store.status === 'active'
       ? 'Votre boutique est validée. Vérifiez sa présence dans l’annuaire depuis Mes boutiques.'
-      : 'Votre boutique est enregistrée, mais sa publication est actuellement suspendue.'
+      : store.status === 'rejected'
+        ? 'L’administration a refusé cette demande. La boutique n’est pas publiée.'
+        : 'Votre boutique est enregistrée, mais sa publication est actuellement suspendue.'
 
   return <main className="container-site page-main">
     <section className="mx-auto max-w-3xl" aria-labelledby="confirmation-title">
@@ -60,6 +63,12 @@ export function StoreCreationConfirmation({ id }: { id?: string }) {
         <strong className="mb-1 block text-lg">0 FCFA — aucun paiement requis</strong>
         <p>La création de votre boutique est gratuite. Aucun abonnement n’est souscrit et aucun paiement n’est demandé pour cette demande ou sa validation.</p>
       </div>
+
+      <section className="mb-7 rounded-md border border-border bg-card p-5" aria-labelledby="tracking-title">
+        <h2 id="tracking-title" className="mb-4 text-2xl">Suivi de votre demande</h2>
+        <StoreRequestTracker store={store}/>
+        <p className="mt-4 text-sm text-muted-foreground">Ce suivi reste disponible à tout moment dans Mon compte.</p>
+      </section>
 
       <section aria-labelledby="next-steps-title">
         <h2 id="next-steps-title" className="mb-5 text-2xl">Les prochaines étapes</h2>
@@ -78,7 +87,8 @@ export function StoreCreationConfirmation({ id }: { id?: string }) {
       </section>
 
       <div className="mt-7 flex flex-wrap gap-3">
-        <Button asChild><Link to="/mes-boutiques">Suivre ma boutique <ArrowRight/></Link></Button>
+        <Button asChild><Link to="/mon-compte" hash="demandes-boutique">Suivre ma demande <ArrowRight/></Link></Button>
+        <Button variant="outline" asChild><Link to="/mes-boutiques">Mes boutiques</Link></Button>
         <Button variant="outline" asChild><Link to="/">Retour à l’accueil</Link></Button>
       </div>
     </section>

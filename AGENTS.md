@@ -31,3 +31,4 @@
 - Admin-only content (such as the financial forecast) lives in a `.server` module and is returned by a server function after the D1 admin check, so it never ships in the public bundle.
 - Store-approval notices derive from the owner-scoped seller stores read and are acknowledged per account on the device; never infer approval from client state or a failed read, so a seller is never told a store is public when it is not.
 - TOUT COLIS shipping requests live in D1 behind owner-scoped Worker routes (parcels.ts); customers never send an owner, status or price, quotes come only from admin-checked routes, and public tracking by reference returns status and route only so personal data never leaks.
+- A refused store request is stored as the non-public suspended status plus a refusal date and exposed as a distinct status by Worker reads, so the public catalog filter never needs to change; request tracking derives only from the owner-scoped seller stores read.

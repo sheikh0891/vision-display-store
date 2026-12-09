@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const adminRoleSchema = z.enum(["user", "seller", "admin"]);
 export const adminUserStatusSchema = z.enum(["active", "suspended"]);
-export const adminStoreStatusSchema = z.enum(["pending", "active", "suspended"]);
+export const adminStoreStatusSchema = z.enum(["pending", "active", "suspended", "rejected"]);
 export const adminAnnouncementStatusSchema = z.enum([
   "pending",
   "published",

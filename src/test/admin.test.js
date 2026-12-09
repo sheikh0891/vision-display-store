@@ -293,6 +293,42 @@ describe("Administration D1", () => {
     ]);
   });
 
+  it("enregistre le refus d’une demande de boutique en attente sans jamais la publier", async () => {
+    const test = setup("PATCH", "/admin/stores/target-1", { status: "rejected" });
+    const response = await test.run();
+    expect((await response.json()).status).toBe("rejected");
+    const update = test.writes.find((item) => item.sql.includes("UPDATE stores SET"));
+    expect(update.sql).toContain("rejected_at = datetime('now')");
+    expect(update.values).toEqual(["suspended", "target-1"]);
+    const event = test.writes.find((item) =>
+      item.sql.includes("INSERT INTO admin_activity_events"),
+    );
+    expect(event.values.slice(1)).toEqual([
+      "admin-1",
+      "store",
+      "target-1",
+      "rejection",
+      "pending",
+      "rejected",
+    ]);
+  });
+
+  it("ne permet pas de refuser une boutique déjà validée", async () => {
+    const test = setup("PATCH", "/admin/stores/target-1", { status: "rejected" }, undefined, {
+      targetStatus: "active",
+    });
+    await expect(test.run()).rejects.toMatchObject({ status: 409 });
+    expect(test.writes).toHaveLength(0);
+  });
+
+  it("efface le refus quand la boutique est ensuite validée", async () => {
+    const test = setup("PATCH", "/admin/stores/target-1", { status: "active" });
+    await test.run();
+    const update = test.writes.find((item) => item.sql.includes("UPDATE stores SET"));
+    expect(update.sql).toContain("rejected_at = NULL");
+    expect(update.values).toEqual(["active", "target-1"]);
+  });
+
   it("compte la publication d’une annonce comme une validation", async () => {
     const test = setup("PATCH", "/admin/announcements/target-1", { status: "published" });
     await test.run();

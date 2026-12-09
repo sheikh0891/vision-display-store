@@ -156,3 +156,7 @@ Le rôle cesse d'agir dès son expiration (contrôle à chaque requête) et la l
 ## TOUT COLIS
 
 Migration additive `0012_parcel_requests.sql` (table `parcel_requests`, aucune donnée existante modifiée). Routes : `POST /parcels`, `GET /me/parcels`, `POST /me/parcels/:id/accept|cancel` (session, limitées au propriétaire, 10 demandes par jour), `GET /parcels/track/:reference` (public, statut et trajet uniquement), `GET /admin/parcels` et `PATCH /admin/parcels/:id` (administrateur : devis en FCFA, statut, message). Activation : `npm run migrate:remote` puis `npm run deploy`.
+
+## Refus d'une demande de boutique et suivi
+
+Migration additive `0013_store_rejection.sql` (colonne `stores.rejected_at`, aucune boutique existante modifiée). `PATCH /admin/stores/:id` accepte `rejected` pour une demande en attente : la boutique reste techniquement `suspended` (jamais publique) avec la date du refus, et le journal compte un « Refus ». `GET /me/stores` et `GET /admin/stores` renvoient alors le statut `rejected`, ainsi que les dates de création et de mise à jour pour le suivi. Activation : `npm run migrate:remote` **avant** `npm run deploy` (la lecture des boutiques dépend de la nouvelle colonne).

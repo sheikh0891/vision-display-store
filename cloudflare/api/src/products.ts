@@ -118,7 +118,8 @@ export const productRoutes: Route[] = [
   /** Boutiques gérées (propriétaire ou gestionnaire) */
   ['GET', '/me/stores', async c => {
     const u = requireUser(c)
-    const { results } = await c.env.DB.prepare(`SELECT DISTINCT s.id, s.slug, s.name, s.description, s.logo_url, s.status FROM stores s
+    const { results } = await c.env.DB.prepare(`SELECT DISTINCT s.id, s.slug, s.name, s.description, s.logo_url, s.created_at, s.updated_at,
+      CASE WHEN s.status = 'suspended' AND s.rejected_at IS NOT NULL THEN 'rejected' ELSE s.status END AS status FROM stores s
       LEFT JOIN store_members m ON m.store_id = s.id AND m.user_id = ?1
       WHERE s.owner_id = ?1 OR m.role IN ('owner','manager') ORDER BY s.created_at DESC`).bind(u.id).all()
     return json({ stores: results })

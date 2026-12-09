@@ -44,6 +44,7 @@ function activityAction(
   newStatus: string,
 ): AdminAction | null {
   if (previousStatus === newStatus) return null;
+  if (entityType === "store" && newStatus === "rejected") return "rejection";
   if ((entityType === "user" || entityType === "store") && newStatus === "suspended")
     return "suspension";
   if (entityType === "store" && previousStatus === "pending" && newStatus === "active")
@@ -230,7 +231,8 @@ r("PATCH", "/admin/users/:id", async (c) => {
 r("GET", "/admin/stores", async (c) => {
   requireAdmin(c);
   const { where } = query(c);
-  const sql = `SELECT s.id, s.slug, s.name, s.description, s.plan, s.status, s.created_at,
+  const sql = `SELECT s.id, s.slug, s.name, s.description, s.plan, s.created_at,
+    CASE WHEN s.status = 'suspended' AND s.rejected_at IS NOT NULL THEN 'rejected' ELSE s.status END AS status,
     u.email AS owner_email, p.full_name AS owner_name,
     (SELECT COUNT(*) FROM products pr WHERE pr.store_id = s.id) AS product_count
     FROM stores s JOIN users u ON u.id = s.owner_id LEFT JOIN user_profiles p ON p.user_id = u.id
@@ -246,21 +248,32 @@ r("PATCH", "/admin/stores/:id", async (c) => {
   const id = targetId(c);
   const b = await body(c.req);
   strictBody(b, ["status"]);
-  const status = choice(b["status"], "Statut", ["pending", "active", "suspended"] as const);
-  const store = await c.env.DB.prepare("SELECT id, status FROM stores WHERE id = ?")
+  const status = choice(b["status"], "Statut", ["pending", "active", "suspended", "rejected"] as const);
+  const store = await c.env.DB.prepare(
+    "SELECT id, status, rejected_at, name, (SELECT email FROM users WHERE id = stores.owner_id) AS owner_email FROM stores WHERE id = ?",
+  )
     .bind(id)
-    .first<{ id: string; status: string }>();
+    .first<{ id: string; status: string; rejected_at?: string | null; name?: string; owner_email?: string }>();
   if (!store) throw new HttpError(404, "Boutique introuvable.");
+  // Une boutique refusée reste techniquement « suspended » : elle n'est jamais publique.
+  const previous = store.status === "suspended" && store.rejected_at ? "rejected" : store.status;
+  if (status === "rejected" && previous !== "pending" && previous !== "rejected")
+    throw new HttpError(409, "Seule une demande en attente peut être refusée.");
   const statements: Statement[] = [
-    c.env.DB.prepare(`UPDATE stores SET status = ?, updated_at = datetime('now') WHERE id = ?`).bind(
-      status,
-      id,
-    ),
+    c.env.DB.prepare(
+      `UPDATE stores SET status = ?, rejected_at = ${status === "rejected" ? "datetime('now')" : "NULL"}, updated_at = datetime('now') WHERE id = ?`,
+    ).bind(status === "rejected" ? "suspended" : status, id),
   ];
-  const event = activityStatement(c, admin.id, "store", id, store.status, status);
+  const event = activityStatement(c, admin.id, "store", id, previous, status);
   if (event) statements.push(event);
   await c.env.DB.batch(statements);
-  return json({ id, status });
+  return json({
+    id,
+    status,
+    previous_status: previous,
+    name: store.name ?? null,
+    owner_email: store.owner_email ?? null,
+  });
 });
 
 r("GET", "/admin/announcements", async (c) => {

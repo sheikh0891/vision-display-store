@@ -321,7 +321,7 @@ export function AdminDashboard() {
   };
   const statusOptions: Record<string, [string, string][]> = {
     users: [["active", "Actifs"], ["suspended", "Suspendus"]],
-    stores: [["pending", "En attente"], ["active", "Validées"], ["suspended", "Suspendues"]],
+    stores: [["pending", "En attente"], ["active", "Validées"], ["rejected", "Refusées"], ["suspended", "Suspendues"]],
     announcements: [["published", "Publiées"], ["pending", "En attente"], ["rejected", "Refusées"], ["archived", "Archivées / expirées"]],
   };
 
@@ -554,7 +554,7 @@ export function AdminDashboard() {
                                 })
                               }
                               onChange={(value) =>
-                                void mutate(`store-${store.id}`, () => changeStore({ data: { id: store.id, status: value } }), "Statut de la boutique enregistré.", value === "suspended" ? `Suspendre la boutique « ${store.name} » ?` : undefined)
+                                void mutate(`store-${store.id}`, () => changeStore({ data: { id: store.id, status: value } }), "Statut de la boutique enregistré.", value === "suspended" ? `Suspendre la boutique « ${store.name} » ?` : value === "rejected" ? `Refuser la demande de la boutique « ${store.name} » ?` : undefined)
                               }
                             />
                           </div>
@@ -932,7 +932,8 @@ function StoreRow({
           onChange={(event) => onChange(event.target.value as AdminStore["status"])}
         >
           <option value="pending">En attente</option>
-          <option value="active">Active</option>
+          <option value="active">Active (validée)</option>
+          <option value="rejected" disabled={store.status !== "pending" && store.status !== "rejected"}>Refusée</option>
           <option value="suspended">Suspendue</option>
         </select>
       </label>
