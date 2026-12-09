@@ -36,3 +36,5 @@
 - Promotion alerts are an on-device subscription (no personal data) plus optional browser push; a push is sent only from the seller product save, when a product becomes a live promotion in an active store, deduplicated in a server-only table, and a push failure never fails the save. Never show the push as enabled unless the browser granted permission.
 
 - Keep the entrepreneur invitation on the store directory page in a focused presentation component; directory search and catalog results stay connected to real store data.
+
+- Build the entrepreneur gallery from public catalog stores and products joined strictly by store ID, so similarly named stores never display each other’s products; show an honest empty invitation when no published assortment exists.

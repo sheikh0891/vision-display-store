@@ -60,3 +60,5 @@
 
 - [x] Adapter la grille et les cartes Promotions aux téléphones.
 - [x] Donner à la page Boutiques une présentation attrayante pour les entrepreneurs, avec création gratuite mise en valeur.
+
+- [x] Galerie des entrepreneurs : boutiques reliées à leurs produits par identifiant, photos et prix réels, liens directs ; état vide et création gratuite vérifiés sur mobile et ordinateur, catalogue public sans boutique actuellement.
