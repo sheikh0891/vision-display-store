@@ -28,6 +28,9 @@ type D1Path =
   | `/parcels/track/${string}`
   | '/admin/parcels'
   | `/admin/parcels/${string}`
+  | '/parcel-reviews'
+  | '/admin/parcel-reviews'
+  | `/admin/parcel-reviews/${string}`
   | `/admin/users/${string}`
   | `/admin/stores/${string}`
   | `/admin/announcements/${string}`

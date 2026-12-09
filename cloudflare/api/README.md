@@ -160,3 +160,7 @@ Migration additive `0012_parcel_requests.sql` (table `parcel_requests`, aucune d
 ## Refus d'une demande de boutique et suivi
 
 Migration additive `0013_store_rejection.sql` (colonne `stores.rejected_at`, aucune boutique existante modifiée). `PATCH /admin/stores/:id` accepte `rejected` pour une demande en attente : la boutique reste techniquement `suspended` (jamais publique) avec la date du refus, et le journal compte un « Refus ». `GET /me/stores` et `GET /admin/stores` renvoient alors le statut `rejected`, ainsi que les dates de création et de mise à jour pour le suivi. Activation : `npm run migrate:remote` **avant** `npm run deploy` (la lecture des boutiques dépend de la nouvelle colonne).
+
+## Témoignages TOUT COLIS
+
+Migration additive `0014_parcel_reviews.sql` (table `parcel_reviews`). Routes : `GET /parcel-reviews` (public, témoignages publiés uniquement), `GET|POST /admin/parcel-reviews`, `PATCH|DELETE /admin/parcel-reviews/:id` (administrateur ; un témoignage est créé non publié, la publication est une action distincte, tout est journalisé). Activation : `npm run migrate:remote` puis `npm run deploy`.
