@@ -7,6 +7,7 @@ type Route = [string, string, Handler]
 /** Domaine public des photos (domaine personnalisé du Worker toutsuite-api, vérifié). */
 export const IMAGE_BASE_URL = 'https://api.toutsuiteannonces.com/images/'
 const MAX_IMAGES = 5
+export const NO_PRICE = 'Indiquez un prix supérieur à 0 FCFA pour publier ce produit.'
 const DATA_IMAGE = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/
 const IMAGE_VALUE = /^https:\/\/[^\s]+$|^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
 
@@ -83,6 +84,8 @@ async function createFields(c: Ctx, b: Record<string, unknown>) {
   if (status !== 'draft' && status !== 'published') throw new HttpError(400, 'Choisissez brouillon ou publication.')
   const name = str(b['name'], 'nom', 120)
   if (!name) throw new HttpError(400, 'Nom requis.')
+  // 0 FCFA is a missing price: a published product must be buyable.
+  if (status === 'published' && !(int(b['price'], 'prix')! > 0)) throw new HttpError(400, NO_PRICE)
   return {
     category, name, status: status as string,
     description: str(b['description'], 'description', 5000, false),

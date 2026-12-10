@@ -1,5 +1,5 @@
 import { body, HttpError, id, int, json, hashPassword, requireAdmin, requireStoreManager, requireUser, safeEqual, sha256, str, type Ctx } from './lib'
-import { productRoutes, saveProductImage, imageKey } from './products'
+import { productRoutes, saveProductImage, imageKey, NO_PRICE } from './products'
 import { sendAnnouncementMessage, readAnnouncementMessages } from './announcement-messages'
 import { publicContacts } from './announcement-contacts'
 import { googleAuthRoutes } from './google-auth'
@@ -155,8 +155,8 @@ r('PATCH', '/products/:id', async c => {
   }
 
   const product = await c.env.DB.prepare(
-    'SELECT id, store_id, status FROM products WHERE id = ?'
-  ).bind(productId).first<{ id: string; store_id: string; status: string }>()
+    'SELECT id, store_id, status, price FROM products WHERE id = ?'
+  ).bind(productId).first<{ id: string; store_id: string; status: string; price: number | null }>()
 
   if (!product) throw new HttpError(404, 'Produit introuvable.')
 
@@ -258,6 +258,12 @@ r('PATCH', '/products/:id', async c => {
     }
 
     add('status', b['status'])
+  }
+
+  // 0 FCFA is a missing price: refuse any change that publishes, or reprices, a product without a real price.
+  if (('status' in b || 'price' in b) && ('status' in b ? b['status'] : product.status) === 'published'
+    && !(Number('price' in b ? b['price'] : product.price) > 0)) {
+    throw new HttpError(400, NO_PRICE)
   }
 
   const imageProvided = 'image' in b

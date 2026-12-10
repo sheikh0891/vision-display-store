@@ -8,7 +8,7 @@ function setup(method, path, data = payload, user = {id:'alice',email:'alice@exa
   const statements = [], writes = []
   const db = { prepare(sql) {
     const s = {sql,values:[],bind(...values) {this.values=values;return this},async first() {
-      if (sql.includes('SELECT id, store_id')) return options.missingProduct ? null : {id:'product-alice',store_id:'store-alice',status:'published'}
+      if (sql.includes('SELECT id, store_id')) return options.missingProduct ? null : {id:'product-alice',store_id:'store-alice',status:'published',price:options.storedPrice ?? 17000}
       if (sql.includes('SELECT id, status FROM stores')) return options.missingStore ? null : {id:'store-alice',status:'active'}
       if (sql.includes('SELECT 1 FROM stores')) return user?.id === 'alice' || options.manager ? {ok:1} : null
       if (sql.includes('SELECT id FROM categories')) return options.category ? {id:options.category} : null
@@ -164,5 +164,18 @@ describe('D1 seller products', () => {
 describe('description saisie avec un espace final', () => {
   it('est enregistrée comme le service la stocke, sans espace en trop', () => {
     expect(productInput.parse({ ...payload, description: 'cable \n' }).description).toBe('cable')
+  })
+})
+
+describe('publication sans prix (0 FCFA)', () => {
+  it('est refusée à la création', async () => {
+    const t=setup('POST','/products',{...payload,status:'published',price:0});await expect(t.run()).rejects.toMatchObject({status:400});expect(t.writes).toHaveLength(0)
+  })
+  it('est refusée à la modification, y compris en publiant un produit resté à 0 FCFA', async () => {
+    const a=setup('PATCH','/products/product-alice',{price:0});await expect(a.run()).rejects.toMatchObject({status:400});expect(a.writes).toHaveLength(0)
+    const b=setup('PATCH','/products/product-alice',{status:'published'},undefined,{storedPrice:0});await expect(b.run()).rejects.toMatchObject({status:400});expect(b.writes).toHaveLength(0)
+  })
+  it('reste possible pour un brouillon', async () => {
+    const t=setup('POST','/products',{...payload,status:'draft',price:0});await t.run();expect(t.writes.length).toBeGreaterThan(0)
   })
 })

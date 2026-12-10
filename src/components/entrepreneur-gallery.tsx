@@ -3,7 +3,7 @@ import { ArrowRight, Store, Package } from 'lucide-react'
 import { Button } from './ui/button'
 import { useMarket } from '@/lib/market-context'
 import { entrepreneurGallery } from '@/lib/entrepreneur-gallery'
-import { formatMoney } from '@/lib/catalog'
+import { priceLabel } from '@/lib/catalog'
 
 export function EntrepreneurGallery() {
   const { shops, products } = useMarket()
@@ -21,7 +21,7 @@ export function EntrepreneurGallery() {
         </div>
         <div className="entrepreneur-products">{own.slice(0, 3).map(product => <Link className="entrepreneur-product" key={product.id} to="/produit/$id" params={{ id: product.id }}>
           <span className="entrepreneur-product-image">{product.image ? <img src={product.image} alt={product.name} width={512} height={512} loading="lazy"/> : <Package aria-hidden="true"/>}</span>
-          <span className="entrepreneur-product-name">{product.name}</span><strong>{formatMoney(product.price)}</strong>
+          <span className="entrepreneur-product-name">{product.name}</span><strong>{priceLabel(product.price)}</strong>
         </Link>)}</div>
         <Button asChild variant="ghost" className="entrepreneur-shop-link"><Link to="/boutique/$id" params={{ id: shop.id }}>Découvrir la boutique <ArrowRight/></Link></Button>
       </article>)}</div> : <div className="entrepreneur-gallery-empty"><Store aria-hidden="true"/><div><h3>La prochaine vitrine pourrait être la vôtre.</h3><p>Les boutiques et leurs produits apparaîtront ici dès leur publication. Créez votre boutique à 0 FCFA, sans abonnement ni paiement.</p></div><Button asChild><Link to="/creer-boutique">Créer ma boutique <ArrowRight/></Link></Button></div>}

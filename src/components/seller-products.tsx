@@ -18,7 +18,7 @@ import {
   type SellerProduct,
   type SellerStore,
 } from '@/lib/d1-products-schema'
-import { formatMoney } from '@/lib/catalog'
+import { formatMoney, priceLabel } from '@/lib/catalog'
 
 const empty = (store_id: string): ProductInput => ({
   store_id,
@@ -568,7 +568,7 @@ export function SellerProducts() {
 
                   <h2 className="text-xl">{p.name}</h2>
 
-                  <span className="price">{formatMoney(p.price)}</span>
+                  <span className="price">{priceLabel(p.price)}</span>
 
                   {p.old_price != null && (
                     <span className="old-price">

@@ -67,3 +67,11 @@ describe('publication d’un produit', () => {
     expect(productInput.safeParse({ ...product, status: 'draft' }).success).toBe(true)
   })
 })
+
+describe('promotion', () => {
+  it('un prix à 0 FCFA avec un ancien prix n’est jamais une promotion', async () => {
+    const { isLivePromotion } = await import('@/lib/promotions')
+    expect(isLivePromotion({ status: 'published', price: 0, old_price: 5000 })).toBe(false)
+    expect(isLivePromotion({ status: 'published', price: 4000, old_price: 5000 })).toBe(true)
+  })
+})
