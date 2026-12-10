@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AideRouteImport } from './routes/aide'
 import { Route as AnnoncesRouteImport } from './routes/annonces'
+import { Route as ApercuBoutiqueRouteImport } from './routes/apercu-boutique'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BoutiquesRouteImport } from './routes/boutiques'
 import { Route as CategoriesRouteImport } from './routes/categories'
@@ -55,6 +56,11 @@ const AideRoute = AideRouteImport.update({
 const AnnoncesRoute = AnnoncesRouteImport.update({
   id: '/annonces',
   path: '/annonces',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApercuBoutiqueRoute = ApercuBoutiqueRouteImport.update({
+  id: '/apercu-boutique',
+  path: '/apercu-boutique',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/aide': typeof AideRoute
   '/annonces': typeof AnnoncesRoute
+  '/apercu-boutique': typeof ApercuBoutiqueRoute
   '/blog': typeof BlogRoute
   '/boutiques': typeof BoutiquesRoute
   '/categories': typeof CategoriesRoute
@@ -207,6 +214,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/aide': typeof AideRoute
   '/annonces': typeof AnnoncesRoute
+  '/apercu-boutique': typeof ApercuBoutiqueRoute
   '/blog': typeof BlogRoute
   '/boutiques': typeof BoutiquesRoute
   '/categories': typeof CategoriesRoute
@@ -237,6 +245,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/aide': typeof AideRoute
   '/annonces': typeof AnnoncesRoute
+  '/apercu-boutique': typeof ApercuBoutiqueRoute
   '/blog': typeof BlogRoute
   '/boutiques': typeof BoutiquesRoute
   '/categories': typeof CategoriesRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aide'
     | '/annonces'
+    | '/apercu-boutique'
     | '/blog'
     | '/boutiques'
     | '/categories'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aide'
     | '/annonces'
+    | '/apercu-boutique'
     | '/blog'
     | '/boutiques'
     | '/categories'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aide'
     | '/annonces'
+    | '/apercu-boutique'
     | '/blog'
     | '/boutiques'
     | '/categories'
@@ -356,6 +368,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AideRoute: typeof AideRoute
   AnnoncesRoute: typeof AnnoncesRoute
+  ApercuBoutiqueRoute: typeof ApercuBoutiqueRoute
   BlogRoute: typeof BlogRoute
   BoutiquesRoute: typeof BoutiquesRoute
   CategoriesRoute: typeof CategoriesRoute
@@ -409,6 +422,13 @@ declare module '@tanstack/react-router' {
       path: '/annonces'
       fullPath: '/annonces'
       preLoaderRoute: typeof AnnoncesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apercu-boutique': {
+      id: '/apercu-boutique'
+      path: '/apercu-boutique'
+      fullPath: '/apercu-boutique'
+      preLoaderRoute: typeof ApercuBoutiqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -580,6 +600,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AideRoute: AideRoute,
   AnnoncesRoute: AnnoncesRoute,
+  ApercuBoutiqueRoute: ApercuBoutiqueRoute,
   BlogRoute: BlogRoute,
   BoutiquesRoute: BoutiquesRoute,
   CategoriesRoute: CategoriesRoute,

@@ -223,6 +223,8 @@ export function SellerProducts() {
         )}
       </div>
 
+      {favoriteState.user && storeId && <Button asChild variant="outline" className="mb-5"><Link to="/apercu-boutique" search={{ id: storeId }}>Aperçu de ma boutique et de mes produits</Link></Button>}
+
       {!favoriteState.user ? (
         <Button asChild>
           <Link to="/mon-compte">Me connecter</Link>

@@ -50,6 +50,7 @@ export function StoreLaunchGuide() {
     {(loading || favoriteState.loading) && <p role="status" className="mb-5">Vérification de votre progression…</p>}
     {(error || catalogError) && <p role="alert" className="notice mb-6">{error || catalogError} La présence publique ne peut pas être confirmée actuellement.</p>}
     {store && <div className="mb-6 grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center"><Store className="size-5 text-primary"/><label className="min-w-0 text-sm">Boutique à accompagner<select value={store.id} onChange={e => setSelected(e.target.value)} className="form-input mt-2">{stores.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></div>}
+    {store && <Button asChild variant="outline" className="mb-6"><Link to="/apercu-boutique" search={{ id: store.id }}>Aperçu privé de ma boutique <ArrowRight/></Link></Button>}
     <ol className="store-launch-steps" aria-label="Étapes de publication de votre boutique">{steps.map((step, index) => <li key={step.title} aria-current={index === current ? 'step' : undefined} className={completed[index] ? 'launch-done' : ''}>
       <span className="store-launch-number" aria-hidden="true">{completed[index] ? <Check/> : index + 1}</span>
       <div className="min-w-0"><p className="store-launch-label">{completed[index] ? 'Confirmé' : index === current ? 'Prochaine étape' : 'À venir'}</p><h2>{step.title}</h2><p>{step.text}</p>
