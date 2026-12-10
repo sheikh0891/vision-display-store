@@ -13,10 +13,24 @@ import { d1BaseUrl, productSchema } from './d1-schema'
 import { becamePromotion } from './promotions'
 import { notifyNewPromotion } from './promotion-push.server'
 
-const message = (e: unknown) =>
-  e instanceof D1AccessError
-    ? e.message
-    : 'Impossible de gérer vos produits. Veuillez réessayer.'
+/** Raised after a successful write whose readback could not be confirmed. */
+class UnconfirmedSave extends Error {}
+
+/** Clear message for the seller; technical details stay in the server logs. */
+function productErrorMessage(e: unknown, action: string) {
+  if (e instanceof D1AccessError) return e.message
+  console.error(`[produits] ${action}:`, e)
+  if (e instanceof UnconfirmedSave) {
+    return 'Votre produit a été envoyé, mais sa vérification a échoué. Rechargez la page avant de réessayer, pour ne pas le créer en double.'
+  }
+  if (e instanceof z.ZodError) {
+    return 'Le service des produits a renvoyé une réponse inattendue. Rechargez la page ; si le problème continue, l’API doit être mise à jour.'
+  }
+  if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) {
+    return 'Le service des produits met trop de temps à répondre. Rechargez la page avant de réessayer.'
+  }
+  return 'Le service des produits est injoignable pour le moment. Vérifiez votre connexion puis réessayez.'
+}
 
 async function ownedStore(token: string, storeId: string) {
   const { stores } = z
@@ -51,7 +65,7 @@ export const readSellerStores = createServerFn({ method: 'GET' }).handler(
         error: null,
       }
     } catch (e) {
-      return { stores: [], error: message(e) }
+      return { stores: [], error: productErrorMessage(e, 'lecture des boutiques') }
     }
   },
 )
@@ -88,7 +102,7 @@ export const readSellerProducts = createServerFn({ method: 'GET' })
 
         return { products, error: null }
       } catch (e) {
-        return { products: [], error: message(e) }
+        return { products: [], error: productErrorMessage(e, 'lecture des produits de la boutique') }
       }
     },
   )
@@ -114,7 +128,7 @@ export const readMyProducts = createServerFn({ method: 'GET' }).handler(
         error: null,
       }
     } catch (e) {
-      return { products: [], error: message(e) }
+      return { products: [], error: productErrorMessage(e, 'lecture des produits du compte') }
     }
   },
 )
@@ -220,13 +234,15 @@ export const saveSellerProduct = createServerFn({ method: 'POST' })
         !persisted ||
         persisted.status !== data.product.status ||
         persisted.name !== data.product.name ||
-        (persisted.description ?? '') !== data.product.description ||
+        (persisted.description ?? '').trim() !== data.product.description.trim() ||
         persisted.price !== data.product.price ||
         persisted.stock !== data.product.stock ||
         (persisted.old_price ?? null) !== data.product.old_price ||
         (persisted.category_id ?? null) !== data.product.category_id
       ) {
-        throw new Error('Product not persisted')
+        // The Worker accepted the write: never invite a blind retry (it would create a duplicate).
+        console.error('[produits] relecture différente', { id: resultId, sent: { ...data.product, images: images.length, image: undefined }, persisted })
+        throw new UnconfirmedSave('Product not persisted')
       }
 
       /* Alerte promotions : seulement quand le produit devient une offre publique.
@@ -243,7 +259,7 @@ export const saveSellerProduct = createServerFn({ method: 'POST' })
 
       return { id: resultId, error: null }
     } catch (e) {
-      return { id: null, error: message(e) }
+      return { id: null, error: productErrorMessage(e, 'enregistrement') }
     }
   })
 
@@ -292,7 +308,7 @@ export const deleteSellerProduct = createServerFn({ method: 'POST' })
 
       return { error: null }
     } catch (e) {
-      return { error: message(e) }
+      return { error: productErrorMessage(e, 'suppression') }
     }
   })
 

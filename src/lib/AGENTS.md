@@ -1,0 +1,2 @@
+- Normalize seller product text in the shared input schema exactly as the Worker stores it, and report an unconfirmed readback as "sent but unverified" with details in server logs; a false failure after a successful write makes sellers create duplicates.
+- Keep error helpers in `*.functions.ts` unexported; an exported helper that touches a `.server` import pulls server code into the client bundle and breaks the build.

@@ -21,7 +21,8 @@ export const productInput = z.object({
   store_id: d1Identifier,
   category_id: d1Identifier.nullable(),
   name: z.string().trim().min(1).max(120),
-  description: z.string().max(5000),
+  // Trimmed like the Worker stores it, so the saved value can be compared exactly.
+  description: z.string().trim().max(5000),
   price: z.number().int().nonnegative(),
   old_price: z.number().int().nonnegative().nullable(),
   stock: z.number().int().nonnegative(),

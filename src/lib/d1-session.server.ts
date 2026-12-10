@@ -59,13 +59,16 @@ export async function d1Request(path: D1Path, token?: string, method = 'GET', bo
     if (!(e instanceof ApiError)) throw e
     const response = e
     const adminPath = path.startsWith('/admin/')
+    // Product validation messages from the Worker are written for sellers (photo, price, category…).
+    const productPath = path === '/products' || path.startsWith('/products/')
+    if (response.status >= 500) console.error('[d1]', method, path.split('?')[0], response.status, response.message)
     const missingManagementRoute = response.status === 404 && (adminPath || path === '/my/products' || path.startsWith('/me/stores') || path.startsWith('/me/products') || path === '/me/announcements' || (method !== 'GET' && path.startsWith('/announcements')) || method === 'PATCH' && path.startsWith('/products/'))
     // Do not log auth response bodies: a provider could echo credentials.
     const message = missingManagementRoute
       ? adminPath ? 'L’administration nécessite les migrations 0007 et 0008 et la mise à jour de votre API Cloudflare.' : path.includes('announcements') ? 'La gestion des annonces nécessite la mise à jour de votre API Cloudflare.' : 'La gestion des produits nécessite la mise à jour de votre API Cloudflare.'
       : response.status === 404 ? 'Élément introuvable.'
       : response.status === 409 ? adminPath ? 'Cette modification est refusée pour protéger le dernier accès administrateur.' : 'Cette valeur existe déjà.'
-      : response.status === 400 ? 'Les informations envoyées sont invalides.'
+      : response.status === 400 ? productPath && response.message && !/^Erreur \d+$/.test(response.message) ? response.message : 'Les informations envoyées sont invalides.'
       : response.status === 401 ? path === '/auth/change-password' ? 'Ancien mot de passe incorrect ou session expirée.' : 'Connexion requise ou session expirée.'
       : response.status === 403 ? adminPath ? 'Accès réservé aux administrateurs.' : 'Vous n’avez pas accès à cette boutique.'
       : 'Le service D1 est momentanément indisponible.'

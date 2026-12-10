@@ -160,3 +160,9 @@ describe('D1 seller products', () => {
     const keys=routes.map(r=>`${r[0]} ${r[1]}`);expect(new Set(keys).size).toBe(keys.length)
   })
 })
+
+describe('description saisie avec un espace final', () => {
+  it('est enregistrée comme le service la stocke, sans espace en trop', () => {
+    expect(productInput.parse({ ...payload, description: 'cable \n' }).description).toBe('cable')
+  })
+})
