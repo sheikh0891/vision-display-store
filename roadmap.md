@@ -1,4 +1,5 @@
 # TOUT∞SUITE ANNONCES
+- [x] Lien privé partageable de l’aperçu (création, remplacement, désactivation) et mesure des vues d’aperçu et des publications de produit.
 - [x] Aperçu privé accessible depuis Mes boutiques, Mes produits et le parcours guidé : description, photos, prix et brouillons ; 51 tests réussis, boutique en attente et produit brouillon avec photo R2 vérifiés sur téléphone et ordinateur, accès visiteur refusé et absence dans la galerie confirmée.
 - [x] Effacement du brouillon avec confirmation : champs réinitialisés sans modifier les demandes envoyées ; annulation, suppression persistante et nouvelle saisie vérifiées avec un vendeur connecté sur téléphone et ordinateur ; 16 tests réussis.
 - [x] Sauvegarde automatique du formulaire de création par compte sur cet appareil, restauration au retour et effacement après création confirmée ; 17 tests réussis, reprise réelle après pause, rechargement, déconnexion et reconnexion vérifiée sur téléphone et ordinateur, sans envoyer de demande.

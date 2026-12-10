@@ -308,6 +308,10 @@ export function SellerProducts() {
                   if (r.error) {
                     setError(r.error)
                   } else {
+                    // Counts a product going public: a new one saved as published, or a draft switched to published.
+                    if (parsed.data.status === 'published' && !products.some(p => p.id === editId && p.status === 'published')) {
+                      window.__lovableEvents?.track?.('project.product_publish_clicked', { is_new: !editId })
+                    }
                     setForm(null)
                     await refresh()
                     setNotice('Produit enregistré dans votre boutique.')

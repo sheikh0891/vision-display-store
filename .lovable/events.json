@@ -48,6 +48,68 @@
           }
         }
       }
+    },
+    "project.product_publish_clicked": {
+      "event_schema_version": 1,
+      "description": "A seller's save made a product public: a new product saved as published, or a draft switched to published (fires only after the save is confirmed).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "is_new": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_new"
+        ],
+        "type": "object"
+      }
+    },
+    "project.store_preview_viewed": {
+      "event_schema_version": 1,
+      "description": "A store preview was displayed before publication, either to its owner or to someone opening the private share link (once per store shown per page load).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "draft_count": {
+            "type": "integer"
+          },
+          "product_count": {
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "owner",
+              "shared_link"
+            ],
+            "type": "string"
+          },
+          "store_status": {
+            "enum": [
+              "pending",
+              "active",
+              "suspended",
+              "rejected"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "store_status",
+          "product_count",
+          "draft_count"
+        ],
+        "type": "object"
+      }
     }
   }
 }

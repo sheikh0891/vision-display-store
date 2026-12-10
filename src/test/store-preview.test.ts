@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { storePreviewProducts } from '@/lib/store-preview'
+import { hashPreviewToken, newPreviewToken, previewSnapshot, previewTokenSchema, storePreviewProducts } from '@/lib/store-preview'
 import type { SellerProduct, SellerStore } from '@/lib/d1-products-schema'
 
 const store: SellerStore = { id: 'mine', name: 'Atelier', slug: 'atelier', status: 'pending' }
@@ -16,5 +16,21 @@ describe('aperçu privé de boutique', () => {
   })
   it('returns nothing without an owner-read store', () => {
     expect(storePreviewProducts(undefined, [product('private', 'mine', 'draft')])).toEqual([])
+  })
+  it('shares only the previewed boutique: drafts included, other boutiques and archived products excluded', () => {
+    const shared = previewSnapshot(store, [product('draft', 'mine', 'draft'), product('other', 'other-store', 'published'), product('old', 'mine', 'archived')])
+    expect(shared.products.map(item => [item.id, item.status])).toEqual([['draft', 'draft']])
+    expect(shared.store).toEqual({ name: 'Atelier', description: null, logo_url: null, status: 'pending' })
+    expect(JSON.stringify(shared)).not.toMatch(/store_id|stock|slug/)
+  })
+  it('makes an unguessable link whose stored fingerprint is not the link itself', async () => {
+    const first = newPreviewToken(), second = newPreviewToken()
+    expect(previewTokenSchema.safeParse(first).success).toBe(true)
+    expect(first).not.toBe(second)
+    const hash = await hashPreviewToken(first)
+    expect(hash).toMatch(/^[0-9a-f]{64}$/)
+    expect(hash).not.toContain(first)
+    expect(await hashPreviewToken(first)).toBe(hash)
+    expect(previewTokenSchema.safeParse('court').success).toBe(false)
   })
 })

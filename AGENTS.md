@@ -41,4 +41,4 @@
 
 - The first-store guide derives progress from owner-scoped store reads and the public catalog, and uses the gallery selector to confirm inclusion; never treat an active status or a private draft as proof of public visibility.
 - Store creation drafts are hydrated and saved locally per D1 account, then cleared only after confirmed creation or explicit reset confirmation; failed erasure preserves fields, and drafts never imply submission or public progress.
-- Store previews use owner-scoped stores and products, joined by store ID; private preview never changes publication or gallery eligibility.
+- Store previews join owner-scoped stores and products by store ID and never change publication; shared previews are sanitized copies in a server-only table keyed by a secret link's hash, managed by owner-verified server functions.

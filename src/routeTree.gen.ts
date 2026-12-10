@@ -35,6 +35,7 @@ import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as SuiviRouteImport } from './routes/suivi'
 import { Route as ToutColisRouteImport } from './routes/tout-colis'
 import { Route as AnnonceIdRouteImport } from './routes/annonce.$id'
+import { Route as ApercuPartageTokenRouteImport } from './routes/apercu-partage.$token'
 import { Route as BoutiqueIdRouteImport } from './routes/boutique.$id'
 import { Route as ProduitIdRouteImport } from './routes/produit.$id'
 
@@ -168,6 +169,11 @@ const AnnonceIdRoute = AnnonceIdRouteImport.update({
   path: '/annonce/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApercuPartageTokenRoute = ApercuPartageTokenRouteImport.update({
+  id: '/apercu-partage/$token',
+  path: '/apercu-partage/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BoutiqueIdRoute = BoutiqueIdRouteImport.update({
   id: '/boutique/$id',
   path: '/boutique/$id',
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/suivi': typeof SuiviRoute
   '/tout-colis': typeof ToutColisRoute
   '/annonce/$id': typeof AnnonceIdRoute
+  '/apercu-partage/$token': typeof ApercuPartageTokenRoute
   '/boutique/$id': typeof BoutiqueIdRoute
   '/produit/$id': typeof ProduitIdRoute
 }
@@ -236,6 +243,7 @@ export interface FileRoutesByTo {
   '/suivi': typeof SuiviRoute
   '/tout-colis': typeof ToutColisRoute
   '/annonce/$id': typeof AnnonceIdRoute
+  '/apercu-partage/$token': typeof ApercuPartageTokenRoute
   '/boutique/$id': typeof BoutiqueIdRoute
   '/produit/$id': typeof ProduitIdRoute
 }
@@ -267,6 +275,7 @@ export interface FileRoutesById {
   '/suivi': typeof SuiviRoute
   '/tout-colis': typeof ToutColisRoute
   '/annonce/$id': typeof AnnonceIdRoute
+  '/apercu-partage/$token': typeof ApercuPartageTokenRoute
   '/boutique/$id': typeof BoutiqueIdRoute
   '/produit/$id': typeof ProduitIdRoute
 }
@@ -299,6 +308,7 @@ export interface FileRouteTypes {
     | '/suivi'
     | '/tout-colis'
     | '/annonce/$id'
+    | '/apercu-partage/$token'
     | '/boutique/$id'
     | '/produit/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -329,6 +339,7 @@ export interface FileRouteTypes {
     | '/suivi'
     | '/tout-colis'
     | '/annonce/$id'
+    | '/apercu-partage/$token'
     | '/boutique/$id'
     | '/produit/$id'
   id:
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/suivi'
     | '/tout-colis'
     | '/annonce/$id'
+    | '/apercu-partage/$token'
     | '/boutique/$id'
     | '/produit/$id'
   fileRoutesById: FileRoutesById
@@ -390,6 +402,7 @@ export interface RootRouteChildren {
   SuiviRoute: typeof SuiviRoute
   ToutColisRoute: typeof ToutColisRoute
   AnnonceIdRoute: typeof AnnonceIdRoute
+  ApercuPartageTokenRoute: typeof ApercuPartageTokenRoute
   BoutiqueIdRoute: typeof BoutiqueIdRoute
   ProduitIdRoute: typeof ProduitIdRoute
 }
@@ -578,6 +591,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnnonceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apercu-partage/$token': {
+      id: '/apercu-partage/$token'
+      path: '/apercu-partage/$token'
+      fullPath: '/apercu-partage/$token'
+      preLoaderRoute: typeof ApercuPartageTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/boutique/$id': {
       id: '/boutique/$id'
       path: '/boutique/$id'
@@ -622,6 +642,7 @@ const rootRouteChildren: RootRouteChildren = {
   SuiviRoute: SuiviRoute,
   ToutColisRoute: ToutColisRoute,
   AnnonceIdRoute: AnnonceIdRoute,
+  ApercuPartageTokenRoute: ApercuPartageTokenRoute,
   BoutiqueIdRoute: BoutiqueIdRoute,
   ProduitIdRoute: ProduitIdRoute,
 }

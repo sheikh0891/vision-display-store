@@ -73,6 +73,34 @@ export type Database = {
         }
         Relationships: []
       }
+      store_preview_links: {
+        Row: {
+          created_at: string
+          owner_id: string
+          snapshot: NonNullable<Json>
+          store_id: string
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          owner_id: string
+          snapshot: NonNullable<Json>
+          store_id: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          owner_id?: string
+          snapshot?: NonNullable<Json>
+          store_id?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -22,6 +22,13 @@
       "when": 1796818788840,
       "tag": "0002_promotion_alerts_sent",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796906154313,
+      "tag": "0003_store_preview_links",
+      "breakpoints": true
     }
   ]
 }
