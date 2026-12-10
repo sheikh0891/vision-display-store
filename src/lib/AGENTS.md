@@ -1,2 +1,3 @@
 - Normalize seller product text in the shared input schema exactly as the Worker stores it, and report an unconfirmed readback as "sent but unverified" with details in server logs; a false failure after a successful write makes sellers create duplicates.
 - Keep error helpers in `*.functions.ts` unexported; an exported helper that touches a `.server` import pulls server code into the client bundle and breaks the build.
+- The cart is saved on the device per account (guest cart merges into the account at sign-in); every add and every cart-page load re-reads price, stock and variants from the Worker's public product route through `cart.functions.ts`, so browser values are never trusted and nothing depends on an undeployed Worker route.

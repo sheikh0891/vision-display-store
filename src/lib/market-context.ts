@@ -8,7 +8,10 @@ export type MarketState = {
   shops: Shop[]
   cart: CartItem[]
   favorites: string[]
-  add: (product: Product, quantity?: number, size?: string, color?: string) => void
+  /** Verifies price and stock in D1, then adds; resolves to true only when the cart changed. */
+  add: (product: Product, quantity?: number, variantId?: string) => Promise<boolean>
+  /** Re-checks saved lines against D1 (stock, price, availability). */
+  verifyCart: () => Promise<void>
   toggle: (id: string) => void
   update: (index: number, quantity: number) => void
   remove: (index: number) => void

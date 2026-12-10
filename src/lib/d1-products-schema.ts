@@ -36,6 +36,8 @@ export const productInput = z.object({
     .max(5, '5 photos maximum.')
     .default([]),
 }).strict()
+  // A published product must be buyable: 0 FCFA is a missing price, not a free product.
+  .refine(p => p.status !== 'published' || p.price > 0, { message: 'Indiquez un prix supérieur à 0 FCFA pour publier ce produit.', path: ['price'] })
 
 export const sellerProductSchema = productSchema.extend({
   status: z.enum(['draft', 'published', 'archived']),

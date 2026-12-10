@@ -288,7 +288,7 @@ export function SellerProducts() {
                 const parsed = productInput.safeParse(form)
 
                 if (!parsed.success) {
-                  setError('Vérifiez les champs et les photos du produit.')
+                  setError(parsed.error.issues.find(i => i.path[0] === 'price' && i.code === 'custom')?.message ?? 'Vérifiez les champs et les photos du produit.')
                   return
                 }
 
@@ -437,7 +437,8 @@ export function SellerProducts() {
                     min={0}
                     step={1}
                     required
-                    value={form.price}
+                    placeholder="Ex. 5000"
+                    value={form.price === 0 ? '' : form.price}
                     onChange={e =>
                       setForm({ ...form, price: Number(e.target.value) })
                     }
@@ -477,6 +478,11 @@ export function SellerProducts() {
                       setForm({ ...form, stock: Number(e.target.value) })
                     }
                   />
+                  {form.stock < 1 && (
+                    <span className="mt-1 block text-xs text-destructive">
+                      Avec une quantité de 0, le produit s’affiche « Rupture de stock » et ne peut pas être ajouté au panier.
+                    </span>
+                  )}
                 </label>
 
                 <label className="block text-sm">

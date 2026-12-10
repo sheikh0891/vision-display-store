@@ -23,10 +23,13 @@ export type Shop = typeof shops[number]
 export const plans = [
   { id: 'starter', name: 'BOUTIQUE GRATUITE', price: 0, limit: null, features: ['Page boutique personnalisée', 'Gestion de vos produits et photos', 'Présence dans l’annuaire après validation', 'Aucun abonnement ni frais de création'] },
 ] as const
-export type CartItem = { id: string; quantity: number; size: string; color: string }
+/** Cart line. price and stock are the values last verified in D1 for that line. */
+export type CartItem = { id: string; quantity: number; size: string; color: string; variantId?: string | undefined; storeId?: string | undefined; price?: number | undefined; stock?: number | undefined }
+/** A price of 0 means the seller has not set one: never show it as free. */
+export const priceLabel = (value: number) => value > 0 ? formatMoney(value) : 'Prix non renseigné'
 export const formatMoney = (value: number) => `${new Intl.NumberFormat('fr-FR').format(value)} FCFA`
 export function cartTotals(items: CartItem[], catalog: Product[] = products) {
-   const subtotal = items.reduce((total, item) => total + (catalog.find(p => p.id === item.id)?.price ?? 0) * item.quantity, 0)
+   const subtotal = items.reduce((total, item) => total + (item.price ?? catalog.find(p => p.id === item.id)?.price ?? 0) * item.quantity, 0)
   const delivery = subtotal > 0 ? 2000 : 0
   return { subtotal, delivery, total: subtotal + delivery }
 }
