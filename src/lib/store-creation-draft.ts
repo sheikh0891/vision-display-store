@@ -12,7 +12,7 @@ const emptyDraft: StoreCreationDraft = { name: '', slug: '', description: '', ca
 export const storeDraftKey = (userId: string) => `toutsuite-store-creation:${userId}`
 
 export function useStoreCreationDraft(userId: string | undefined) {
-  const [state, setState] = useState<{ owner: string | undefined; fields: StoreCreationDraft; status: 'empty' | 'saved' | 'restored' | 'error'; ready: boolean }>({ owner: undefined, fields: emptyDraft, status: 'empty', ready: false })
+  const [state, setState] = useState<{ owner: string | undefined; fields: StoreCreationDraft; status: 'empty' | 'saved' | 'restored' | 'error' | 'cleared' | 'clear-error'; ready: boolean }>({ owner: undefined, fields: emptyDraft, status: 'empty', ready: false })
   useEffect(() => {
     if (!userId) { setState({ owner: undefined, fields: emptyDraft, status: 'empty', ready: true }); return }
     try {
@@ -35,14 +35,16 @@ export function useStoreCreationDraft(userId: string | undefined) {
       setState({ owner: userId, fields: next, status: 'error', ready: true })
     }
   }
-  // Only call after the server has confirmed the created store.
+  // Clear after confirmed creation or the user's explicit reset confirmation.
   const clear = () => {
-    if (!userId || !ready) return
+    if (!userId || !ready) return false
     try {
       localStorage.removeItem(storeDraftKey(userId))
-      setState({ owner: userId, fields: emptyDraft, status: 'empty', ready: true })
+      setState({ owner: userId, fields: emptyDraft, status: 'cleared', ready: true })
+      return true
     } catch {
-      setState(previous => ({ ...previous, status: 'error' }))
+      setState(previous => ({ ...previous, status: 'clear-error' }))
+      return false
     }
   }
   return { fields, ready, status: ready ? state.status : 'empty', update, clear }
