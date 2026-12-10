@@ -40,3 +40,4 @@
 - Build the entrepreneur gallery from public catalog stores and products joined strictly by store ID, so similarly named stores never display each other’s products; show an honest empty invitation when no published assortment exists.
 
 - The first-store guide derives progress from owner-scoped store reads and the public catalog, and uses the gallery selector to confirm inclusion; never treat an active status or a private draft as proof of public visibility.
+- Store creation drafts are hydrated and saved locally per D1 account, then cleared only after confirmed creation; drafts never imply submission or public progress.
