@@ -5,8 +5,8 @@ import { ArrowRight, Check, ChevronDown, CircleHelp, Heart, MapPin, Package, Sea
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { formatMoney, priceLabel, cartTotals, type CartItem, type Product, type Shop } from '@/lib/catalog'
-import { addItem, cartCount, cartKey, clampQuantity, localOffer, mergeCarts, missingOffer, offerMessage, readCart, reconcileCart, resolveOffer, writeCart } from '@/lib/cart'
-import { verifyCartItems } from '@/lib/cart.functions'
+import { accountLines, addItem, cartCount, cartKey, cartSyncedKey, clampQuantity, localOffer, mergeAccountCart, mergeCarts, missingOffer, offerMessage, readCart, reconcileCart, resolveOffer, writeCart } from '@/lib/cart'
+import { readAccountCart, saveAccountCart, verifyCartItems } from '@/lib/cart.functions'
 
 import { useD1Catalog } from '@/lib/d1-catalog'
 import { useQuery } from '@tanstack/react-query'
@@ -47,22 +47,74 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
       setMessage(next.removed ? 'Votre panier a été mis à jour : un article n’est plus disponible.' : 'Votre panier a été mis à jour selon le stock et les prix actuels.')
     } catch { /* The saved cart stays as it is; every add is verified again. */ }
   }
+  const [cartSync, setCartSync] = useState<'guest' | 'device' | 'account'>('guest')
+  const ownerRef = useRef<string | null>(null)
+  // Account lines as last confirmed by D1; a different cart means this device has changes to send.
+  const lastSynced = useRef<string | null>(null)
+  const snapshot = (items: CartItem[]) => JSON.stringify(accountLines(items))
+  /** Reads the account cart from D1 and adds what this device still has to upload. */
+  const pull = async (uid: string, upload: CartItem[]) => {
+    const before = snapshot(cartRef.current)
+    let remote
+    try { remote = await readAccountCart() } catch { return }
+    if (ownerRef.current !== cartKey(uid)) return
+    if (remote.state !== 'ok') { setCartSync('device'); void verify(cartRef.current); return }
+    // Anything changed on this device while D1 was answering is kept and sent.
+    const pending = snapshot(cartRef.current) === before ? upload : mergeCarts(upload, cartRef.current)
+    const next = mergeAccountCart(remote.items, cartRef.current, pending)
+    lastSynced.current = snapshot(remote.items)
+    try { localStorage.setItem(cartSyncedKey(uid), '1') } catch { /* The next visit simply merges again. */ }
+    cartRef.current = next
+    setCart(next)
+    setCartSync('account')
+  }
   useEffect(() => {
     if (favoriteState.loading) return
     const key = cartKey(userId)
-    let saved = readCart(key)
+    let upload: CartItem[] = []
     if (userId) {
-      const guest = readCart(cartKey())
-      if (guest.length) { saved = mergeCarts(saved, guest); writeCart(cartKey(), []) }
+      upload = readCart(cartKey())
+      if (upload.length) writeCart(cartKey(), [])
     }
     // Items added while the account was still loading must not be lost by the first read.
-    if (!hydrated.current) { saved = mergeCarts(saved, cartRef.current); hydrated.current = true }
+    if (!hydrated.current) { upload = mergeCarts(upload, cartRef.current); hydrated.current = true }
+    const saved = mergeCarts(readCart(key), upload)
     cartRef.current = saved
+    ownerRef.current = key
+    lastSynced.current = null
     setCart(saved)
     setCartOwner(key)
-    void verify(saved)
+    setCartSync(userId ? 'device' : 'guest')
+    if (!userId) { void verify(saved); return }
+    let firstSync = true
+    try { firstSync = !localStorage.getItem(cartSyncedKey(userId)) } catch { /* Treated as a first sync. */ }
+    // First sync of this device: its saved cart joins the account. Afterwards the account cart is the truth.
+    void pull(userId, firstSync ? saved : upload)
   }, [favoriteState.loading, userId])
   useEffect(() => { if (cartOwner) writeCart(cartOwner, cart) }, [cart, cartOwner])
+  useEffect(() => {
+    if (cartSync !== 'account' || !userId || cartOwner !== cartKey(userId)) return
+    const sent = snapshot(cart)
+    if (sent === lastSynced.current) return
+    const timer = setTimeout(() => {
+      void saveAccountCart({ data: { items: accountLines(cart) } })
+        .then(r => { if (r.state === 'ok') lastSynced.current = sent; else if (ownerRef.current === cartKey(userId)) setMessage('Votre panier n’a pas pu être enregistré dans votre compte. Il reste sur cet appareil.') })
+        .catch(() => undefined)
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [cart, cartOwner, cartSync, userId])
+  /** Brings the cart up to date: from the account when it is synced and nothing is waiting to be sent, otherwise by re-checking stock. */
+  const verifyCart = async () => {
+    if (cartSync === 'account' && userId) { if (snapshot(cartRef.current) === lastSynced.current) await pull(userId, []) }
+    else await verify(cartRef.current)
+  }
+  const verifyCartRef = useRef(verifyCart)
+  verifyCartRef.current = verifyCart
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === 'visible') void verifyCartRef.current() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [])
   const add = async (product: Product, quantity = 1, variantId = '') => {
     let offer = localOffer(product)
     if (product.storeId) {
@@ -81,7 +133,7 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
     setMessage(result.added < quantity ? `${product.name} : seulement ${result.added} ajouté, stock limité à ${checked.stock}.` : `${product.name} ajouté au panier`)
     return true
   }
-  return <MarketContext.Provider value={{ favoriteState, products, shops, cart, favorites, add, toggle: id => { if (!d1.products.some(p => p.id === id)) { setMessage('Les favoris D1 sont disponibles uniquement pour les produits enregistrés dans D1.'); return } void favoriteState.toggle(id) }, verifyCart: () => verify(cartRef.current), update: (index, quantity) => setCart(current => current.map((item, i) => i === index ? { ...item, quantity: clampQuantity(quantity, item.stock ?? products.find(p => p.id === item.id)?.stock ?? 1) } : item)), remove: index => setCart(current => current.filter((_, i) => i !== index)), openProduct: setSelected, notify: setMessage }}>
+  return <MarketContext.Provider value={{ favoriteState, products, shops, cart, favorites, add, toggle: id => { if (!d1.products.some(p => p.id === id)) { setMessage('Les favoris D1 sont disponibles uniquement pour les produits enregistrés dans D1.'); return } void favoriteState.toggle(id) }, verifyCart, cartSync, update: (index, quantity) => setCart(current => current.map((item, i) => i === index ? { ...item, quantity: clampQuantity(quantity, item.stock ?? products.find(p => p.id === item.id)?.stock ?? 1) } : item)), remove: index => setCart(current => current.filter((_, i) => i !== index)), openProduct: setSelected, notify: setMessage }}>
     <Header /><StoreApprovalNotice userId={favoriteState.user?.id} /><PromotionAlertNotice />{favoriteState.error && <div role="alert" className="container-site notice my-3">{favoriteState.error}</div>}{children}<Footer />
     <Dialog open={Boolean(selected)} onOpenChange={open => { if (!open) setSelected(null) }}><DialogContent className="max-w-3xl"><DialogTitle>{selected?.name}</DialogTitle><DialogDescription>Collection {selected?.store} · Dakar</DialogDescription>{selected && <ProductDetail product={selected} onAdded={() => setSelected(null)} />}</DialogContent></Dialog>
     {message && <div role="status" className="fixed bottom-5 left-1/2 z-50 flex max-w-[calc(100%-28px)] -translate-x-1/2 items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm shadow-lg"><Check className="size-4 shrink-0 text-success"/><span>{message}</span><Button variant="ghost" size="icon" aria-label="Fermer la notification" onClick={() => setMessage('')}><X/></Button></div>}
@@ -144,4 +196,4 @@ export function ProductDetail({ product, onAdded }: { product: Product; onAdded?
     <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground"><Package className="size-3"/>Livraison Dakar : 2 000 FCFA</p>
   </div></div>
 }
-export function CartView() { const { cart,update,remove,products,verifyCart } = useMarket(); useEffect(() => { void verifyCart() }, []); const totals = cartTotals(cart,products); return cart.length ? <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_320px]"><div>{cart.map((item,index) => { const product = products.find(p => p.id === item.id); if (!product) return null; return <div className="cart-row" key={`${item.id}-${index}`}>{product.image ? <img src={product.image} alt={product.name}/> : <Package aria-hidden className="size-16 text-muted-foreground"/>}<div><Link to="/produit/$id" params={{ id: product.id }} className="text-sm font-semibold">{product.name}</Link><p className="my-1 text-xs text-muted-foreground">{[product.store, item.size, item.color].filter(Boolean).join(' · ')}</p><span className="price">{formatMoney(item.price ?? product.price)}</span><div className="quantity mt-2"><Button variant="ghost" size="icon" className="size-7" aria-label={`Réduire ${product.name}`} disabled={item.quantity === 1} onClick={() => update(index,item.quantity-1)}><Minus/></Button><span>{item.quantity}</span><Button variant="ghost" size="icon" className="size-7" aria-label={`Augmenter ${product.name}`} disabled={item.quantity >= (item.stock ?? product.stock)} onClick={() => update(index,item.quantity+1)}><Plus/></Button></div></div><div className="text-right"><Button size="icon" variant="ghost" aria-label={`Supprimer ${product.name}`} onClick={() => remove(index)}><Trash2 className="text-muted-foreground"/></Button><p className="mt-3 text-sm font-semibold">{formatMoney((item.price ?? product.price)*item.quantity)}</p></div></div>})}<Button variant="outline" className="mt-6" asChild><Link to="/boutiques">Continuer mes achats</Link></Button></div><aside className="border-l-0 border-border md:border-l md:pl-7"><h2 className="mb-5 text-2xl">Résumé du panier</h2><div className="total-row"><span>Sous-total</span><span>{formatMoney(totals.subtotal)}</span></div><div className="total-row text-muted-foreground"><span>Livraison Dakar</span><span>{formatMoney(totals.delivery)}</span></div><div className="total-row mt-3 border-t border-border pt-4 font-bold"><span>Total</span><span data-testid="cart-total">{formatMoney(totals.total)}</span></div><Button className="mt-5 w-full" asChild><Link to="/paiement">Passer la commande <ArrowRight/></Link></Button><p className="mt-3 text-xs text-muted-foreground">Stock et prix vérifiés auprès des boutiques. Le paiement en ligne n’est pas encore disponible : aucun montant ne sera prélevé.</p></aside></div> : <div className="empty-state"><ShoppingCart className="mx-auto mb-5 size-12"/><h2 className="mb-2 text-2xl text-foreground">Votre panier est vide</h2><p className="mb-5 text-sm">Découvrez les sélections de nos boutiques.</p><Button asChild><Link to="/boutiques">Découvrir les produits <ArrowRight/></Link></Button></div> }
+export function CartView() { const { cart,update,remove,products,verifyCart,cartSync } = useMarket(); useEffect(() => { void verifyCart() }, [cartSync]); const totals = cartTotals(cart,products); return cart.length ? <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_320px]"><div>{cart.map((item,index) => { const product = products.find(p => p.id === item.id); if (!product) return null; return <div className="cart-row" key={`${item.id}-${index}`}>{product.image ? <img src={product.image} alt={product.name}/> : <Package aria-hidden className="size-16 text-muted-foreground"/>}<div><Link to="/produit/$id" params={{ id: product.id }} className="text-sm font-semibold">{product.name}</Link><p className="my-1 text-xs text-muted-foreground">{[product.store, item.size, item.color].filter(Boolean).join(' · ')}</p><span className="price">{formatMoney(item.price ?? product.price)}</span><div className="quantity mt-2"><Button variant="ghost" size="icon" className="size-7" aria-label={`Réduire ${product.name}`} disabled={item.quantity === 1} onClick={() => update(index,item.quantity-1)}><Minus/></Button><span>{item.quantity}</span><Button variant="ghost" size="icon" className="size-7" aria-label={`Augmenter ${product.name}`} disabled={item.quantity >= (item.stock ?? product.stock)} onClick={() => update(index,item.quantity+1)}><Plus/></Button></div></div><div className="text-right"><Button size="icon" variant="ghost" aria-label={`Supprimer ${product.name}`} onClick={() => remove(index)}><Trash2 className="text-muted-foreground"/></Button><p className="mt-3 text-sm font-semibold">{formatMoney((item.price ?? product.price)*item.quantity)}</p></div></div>})}<p role="status" className="mt-5 text-xs text-muted-foreground">{cartSync === 'account' ? 'Panier enregistré dans votre compte : vous le retrouvez sur vos autres appareils.' : cartSync === 'device' ? 'Panier enregistré sur cet appareil.' : <>Panier enregistré sur cet appareil. <Link to="/mon-compte" className="underline">Connectez-vous</Link> pour le retrouver sur vos autres appareils.</>}</p><Button variant="outline" className="mt-6" asChild><Link to="/boutiques">Continuer mes achats</Link></Button></div><aside className="border-l-0 border-border md:border-l md:pl-7"><h2 className="mb-5 text-2xl">Résumé du panier</h2><div className="total-row"><span>Sous-total</span><span>{formatMoney(totals.subtotal)}</span></div><div className="total-row text-muted-foreground"><span>Livraison Dakar</span><span>{formatMoney(totals.delivery)}</span></div><div className="total-row mt-3 border-t border-border pt-4 font-bold"><span>Total</span><span data-testid="cart-total">{formatMoney(totals.total)}</span></div><Button className="mt-5 w-full" asChild><Link to="/paiement">Passer la commande <ArrowRight/></Link></Button><p className="mt-3 text-xs text-muted-foreground">Stock et prix vérifiés auprès des boutiques. Le paiement en ligne n’est pas encore disponible : aucun montant ne sera prélevé.</p></aside></div> : <div className="empty-state"><ShoppingCart className="mx-auto mb-5 size-12"/><h2 className="mb-2 text-2xl text-foreground">Votre panier est vide</h2><p className="mb-5 text-sm">Découvrez les sélections de nos boutiques.</p><Button asChild><Link to="/boutiques">Découvrir les produits <ArrowRight/></Link></Button></div> }

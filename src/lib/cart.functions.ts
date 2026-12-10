@@ -3,6 +3,9 @@ import { z } from 'zod'
 import { d1BaseUrl } from './d1-schema'
 import { d1Identifier } from './d1-products-schema'
 import { missingOffer, type Offer } from './cart'
+import type { CartItem } from './catalog'
+import { accountCartInput, accountCartResponse } from './account-cart-schema'
+import { d1Request, D1AccessError, requireD1Session } from './d1-session.server'
 
 const offerSchema = z.object({
   product: z.object({ id: z.string(), store_id: z.string(), price: z.number().nullable(), stock: z.number().nullable(), status: z.string().optional() }),
@@ -37,3 +40,29 @@ export const verifyCartItems = createServerFn({ method: 'POST' })
       return { offers: [], error: 'Le stock n’a pas pu être vérifié. Réessayez dans un instant.' }
     }
   })
+
+/** 'unavailable' means the Cloudflare API does not have the cart routes yet: the cart then stays on the device. */
+export type AccountCart = { state: 'ok' | 'signed-out' | 'unavailable' | 'error'; items: CartItem[] }
+
+async function accountCart(request: (token: string) => Promise<unknown>): Promise<AccountCart> {
+  try {
+    const { token } = await requireD1Session()
+    const { items } = accountCartResponse.parse(await request(token))
+    return {
+      state: 'ok',
+      items: items.map(i => ({ id: i.product_id, quantity: i.quantity, size: i.size, color: i.color, variantId: i.variant_id || undefined, storeId: i.store_id, price: i.price, stock: i.stock })),
+    }
+  } catch (e) {
+    if (e instanceof D1AccessError && e.status === 401) return { state: 'signed-out', items: [] }
+    if (e instanceof D1AccessError && e.status === 404) return { state: 'unavailable', items: [] }
+    console.error('[panier] panier du compte:', e)
+    return { state: 'error', items: [] }
+  }
+}
+
+/** The owner is always the session's user: no user ID is ever accepted from the browser. */
+export const readAccountCart = createServerFn({ method: 'GET' }).handler(() => accountCart(token => d1Request('/me/cart', token)))
+
+export const saveAccountCart = createServerFn({ method: 'POST' })
+  .inputValidator(input => accountCartInput.parse(input))
+  .handler(({ data }) => accountCart(token => d1Request('/me/cart', token, 'POST', data)))

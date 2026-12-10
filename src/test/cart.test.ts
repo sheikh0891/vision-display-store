@@ -75,3 +75,18 @@ describe('promotion', () => {
     expect(isLivePromotion({ status: 'published', price: 4000, old_price: 5000 })).toBe(true)
   })
 })
+
+describe('panier du compte sur plusieurs appareils', () => {
+  it('un article supprimé sur un autre appareil ne revient pas depuis la copie locale', async () => {
+    const { mergeAccountCart } = await import('@/lib/cart')
+    expect(mergeAccountCart([line({ id: 'p2' })], [line(), line({ id: 'p2' })], []).map(l => l.id)).toEqual(['p2'])
+  })
+  it('le panier visiteur rejoint celui du compte à la connexion', async () => {
+    const { mergeAccountCart } = await import('@/lib/cart')
+    expect(mergeAccountCart([line({ id: 'p2' })], [], [line()]).map(l => l.id)).toEqual(['p2', 'p1'])
+  })
+  it('n’envoie au compte ni prix ni stock, seulement produit, variante et quantité', async () => {
+    const { accountLines } = await import('@/lib/cart')
+    expect(accountLines([line({ quantity: 2, variantId: 'v1' }), { id: 'local', quantity: 1, size: '', color: '' }])).toEqual([{ product_id: 'p1', variant_id: 'v1', quantity: 2 }])
+  })
+})

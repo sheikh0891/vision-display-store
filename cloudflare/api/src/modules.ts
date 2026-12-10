@@ -8,6 +8,7 @@ import { adminRoutes } from './admin'
 import { adminConsoleRoutes } from './admin-console'
 import { parcelRoutes } from './parcels'
 import { parcelReviewRoutes } from './parcel-reviews'
+import { cartRoutes } from './cart'
 
 type Handler = (c: Ctx) => Promise<Response>
 export const routes: [string, string, Handler][] = [
@@ -18,6 +19,7 @@ export const routes: [string, string, Handler][] = [
   ...adminConsoleRoutes,
   ...parcelRoutes,
   ...parcelReviewRoutes,
+  ...cartRoutes,
 ]
 const r = (method: string, path: string, h: Handler) => routes.push([method, path, h])
 const SESSION_DAYS = 30

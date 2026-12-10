@@ -44,6 +44,7 @@ type D1Path =
   | '/auth/logout'
   | '/auth/google/exchange'
   | '/my/products'
+  | '/me/cart'
   | '/me/stores'
   | '/stores'
   | '/products'

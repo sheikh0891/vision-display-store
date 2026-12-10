@@ -89,3 +89,14 @@ export function readCart(key: string) { try { return parseCart(localStorage.getI
 export function writeCart(key: string, cart: CartItem[]) {
   try { if (cart.length) localStorage.setItem(key, JSON.stringify(cart)); else localStorage.removeItem(key); return true } catch { return false }
 }
+
+/** Lines the account can keep in D1 (D1 products only), in the shape the Worker accepts: no price, no stock. */
+export const accountLines = (cart: CartItem[]) => cart.filter(item => item.storeId).map(item => ({ product_id: item.id, variant_id: item.variantId ?? '', quantity: item.quantity }))
+export const cartSyncedKey = (userId: string) => `toutsuite-cart-synced:${userId}`
+/**
+ * The account cart is the truth for D1 products, so a line removed on another device stays removed.
+ * `upload` holds what this device still has to add (visitor cart, first sync); products outside D1 stay on the device.
+ */
+export function mergeAccountCart(remote: CartItem[], device: CartItem[], upload: CartItem[]) {
+  return [...mergeCarts(remote, upload.filter(item => item.storeId)), ...device.filter(item => !item.storeId)]
+}

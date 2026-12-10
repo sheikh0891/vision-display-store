@@ -7,6 +7,8 @@ export type MarketState = {
   products: Product[]
   shops: Shop[]
   cart: CartItem[]
+  /** Where the cart is kept: visitor's device, signed-in device only, or the account in D1 (all devices). */
+  cartSync: 'guest' | 'device' | 'account'
   favorites: string[]
   /** Verifies price and stock in D1, then adds; resolves to true only when the cart changed. */
   add: (product: Product, quantity?: number, variantId?: string) => Promise<boolean>
