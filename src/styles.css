@@ -235,36 +235,44 @@
   .roadmap-grid { grid-template-columns: 1fr 1fr; gap: 20px; }.footer-inner { flex-direction: column; align-items: start; }.footer-links { flex-wrap: wrap; gap: 15px; }.footer-bottom { gap: 12px; flex-direction: column; }
   .detail-grid { grid-template-columns: 1fr; }.detail-image { max-height: 320px; }.page-main h1 { font-size: 32px; }
 }
-/* Décor de fin d'année de la bannière d'accueil */
-.market-hero.festive { height: 384px; }
-.market-hero.festive .hero-content { padding-bottom: 44px; }
-.festive-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.festive-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; padding: 5px 14px; border-radius: 999px; background: var(--destructive); color: var(--inverse); font-size: 12px; font-weight: 700; letter-spacing: .5px; animation: festive-pop 2.6s ease-in-out infinite; }
-.festive-snow svg { position: absolute; top: -24px; color: var(--inverse); opacity: .8; animation: festive-fall linear infinite; }
-.festive-tree { position: absolute; bottom: 30px; width: 150px; filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--ink) 70%, transparent)); transform-origin: 50% 100%; animation: festive-sway 5s ease-in-out infinite; }
-.festive-tree-left { left: max(16px, calc(50% - 560px)); }
-.festive-tree-right { right: max(16px, calc(50% - 560px)); width: 120px; animation-delay: -2.5s; }
-.festive-light { animation: festive-twinkle 1.6s ease-in-out infinite; }
-.festive-star { transform-origin: 50px 12px; animation: festive-pop 2s ease-in-out infinite; }
-.festive-marquee { position: absolute; inset-inline: 0; bottom: 0; height: 40px; display: flex; align-items: center; background: color-mix(in oklab, var(--ink) 82%, transparent); border-top: 1px solid color-mix(in oklab, var(--primary) 55%, transparent); backdrop-filter: blur(4px); }
-.festive-track { display: flex; width: max-content; animation: festive-scroll 32s linear infinite; }
-.festive-group { display: flex; flex-shrink: 0; }
-.festive-chip { display: inline-flex; align-items: center; gap: 8px; padding-left: 22px; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--inverse); }
-.festive-chip svg { width: 16px; height: 16px; color: var(--primary); }
-.festive-chip .festive-sep { width: 9px; height: 9px; margin-left: 14px; fill: var(--primary); opacity: .7; }
-@keyframes festive-scroll { to { transform: translateX(-50%); } }
-@keyframes festive-fall { from { transform: translate3d(0,-10px,0) rotate(0); } to { transform: translate3d(24px,420px,0) rotate(220deg); } }
-@keyframes festive-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-@keyframes festive-sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
-@keyframes festive-pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-@media (max-width: 1000px) { .festive-tree { width: 96px; opacity: .9; } .festive-tree-right { width: 80px; } }
+/* Nouvel An : noir et or, compteur à minuit au Sénégal. */
+.market-hero.new-year-hero { height: auto; min-height: 550px; background: var(--ink); }
+.new-year { position: relative; padding: 34px 20px 0; }
+.new-year-decoration { position: absolute; inset: 0; bottom: -260px; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, color-mix(in oklch, var(--primary) 14%, transparent), transparent 65%); }
+.new-year-decoration::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--ink), transparent 60%); }
+.new-year-watermark { position: absolute; inset: 25px 0 auto; text-align: center; font-family: var(--font-display); font-size: clamp(180px, 32vw, 440px); line-height: 1; font-weight: 800; color: transparent; -webkit-text-stroke: 1px color-mix(in oklch, var(--primary) 13%, transparent); letter-spacing: 14px; }
+.new-year-orbit { position: absolute; width: 480px; height: 480px; border: 1px solid color-mix(in oklch, var(--primary) 25%, transparent); border-radius: 50%; box-shadow: 0 0 60px color-mix(in oklch, var(--primary) 8%, transparent), inset 0 0 50px color-mix(in oklch, var(--primary) 5%, transparent); animation: new-year-orbit 12s ease-in-out infinite alternate; }
+.new-year-orbit-left { left: -240px; top: -190px; }.new-year-orbit-right { right: -240px; top: 80px; animation-delay: -6s; }
+.new-year-particle { position: absolute; width: 3px; height: 7px; background: var(--primary); opacity: .45; transform: rotate(var(--particle-rotation)); animation: new-year-float 7s ease-in-out infinite; }
+.new-year-content { position: relative; z-index: 1; text-align: center; }
+.new-year-kicker { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--primary); font-size: 10px; letter-spacing: 3px; font-weight: 600; }
+.new-year-content h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: .4px; margin: 10px 0 20px; }
+.new-year-countdown { display: flex; justify-content: center; gap: 26px; }
+.new-year-unit { position: relative; width: 92px; }
+.new-year-unit:not(:last-child)::after { content: ':'; position: absolute; right: -18px; top: 18px; color: var(--primary); opacity: .6; font-size: 28px; }
+.new-year-digit { position: relative; display: grid; place-items: center; height: 88px; border: 1px solid color-mix(in oklch, var(--primary) 35%, transparent); border-radius: 12px; background: linear-gradient(150deg, color-mix(in oklch, var(--primary) 10%, var(--ink-secondary)), var(--ink)); box-shadow: 0 8px 28px color-mix(in oklch, var(--ink) 70%, transparent), inset 0 1px 0 color-mix(in oklch, var(--inverse) 10%, transparent); overflow: hidden; }
+.new-year-digit::before { content: ''; position: absolute; top: 50%; inset-inline: 0; height: 1px; background: color-mix(in oklch, var(--primary) 12%, transparent); }
+.new-year-digit span { position: relative; color: var(--primary); font-family: var(--font-display); font-weight: 600; font-size: 56px; font-variant-numeric: tabular-nums; line-height: 1; animation: new-year-tick .35s ease-out; }
+.new-year-label { display: block; margin-top: 9px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--inverse); }
+.new-year-date { font-size: 11px; color: color-mix(in oklch, var(--inverse) 72%, var(--ink)); margin: 14px 0 7px; }
+.new-year-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; font-size: 10px; color: color-mix(in oklch, var(--inverse) 75%, var(--ink)); border-radius: 5px; padding-inline: 8px; }
+.new-year-toggle:hover { color: var(--primary); }.new-year-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.new-year-wishes { max-width: 500px; margin: 25px auto; font-size: 17px; line-height: 1.7; }
+.new-year-hero .hero-content { height: auto; padding: 22px 16px 32px; }
+.new-year-hero .hero-content::before { content: ''; width: 60px; height: 1px; background: color-mix(in oklch, var(--primary) 40%, transparent); margin-bottom: 22px; }
+.new-year-hero .hero-content h1 { font-size: 38px; }.new-year-hero .hero-content p { font-size: 14px; margin: 10px 0 18px; }
+.new-year-hero .hero-eyebrow { font-size: 9px; letter-spacing: 2px; }.new-year-hero .hero-caption { color: color-mix(in oklch, var(--inverse) 75%, var(--ink)); }
+.new-year.is-paused * { animation-play-state: paused; }
+@keyframes new-year-tick { from { transform: translateY(-8px); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
+@keyframes new-year-float { 0%,100% { translate: 0 0; opacity: .2; } 50% { translate: 8px -18px; opacity: .65; } }
+@keyframes new-year-orbit { from { transform: scale(.92); opacity: .4; } to { transform: scale(1.08); opacity: .85; } }
 @media (max-width: 640px) {
-  .market-hero.festive { height: 350px; }
-  .festive-tree { width: 58px; bottom: 34px; left: 4px; }
-  .festive-tree-right { width: 48px; left: auto; right: 4px; }
-  .festive-badge { font-size: 11px; margin-bottom: 9px; }
-  .festive-marquee { height: 36px; }
-  .festive-chip { font-size: 12px; padding-left: 16px; }
+  .market-hero.new-year-hero { min-height: 530px; }
+  .new-year { padding: 28px 14px 0; }.new-year-kicker { font-size: 9px; letter-spacing: 2px; }
+  .new-year-content h2 { max-width: 310px; margin: 12px auto 20px; font-size: 28px; line-height: 1.15; }
+  .new-year-countdown { gap: 16px; }.new-year-unit { width: 66px; }.new-year-digit { height: 70px; border-radius: 9px; }.new-year-digit span { font-size: 44px; }
+  .new-year-unit:not(:last-child)::after { right: -12px; top: 15px; font-size: 23px; }.new-year-label { font-size: 8px; letter-spacing: 1px; }
+  .new-year-hero .hero-content h1 { font-size: 32px; }.new-year-hero .hero-content { padding-top: 16px; }.new-year-hero .hero-eyebrow { font-size: 8px; letter-spacing: 1.5px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; animation: none !important; } }
 .info-grid { grid-template-columns: 1fr 1fr; gap: 10px; }.info-panel { padding: 13px; }.info-panel h2 { font-size: 16px; }.forecast-table { width: 100%; border-collapse: collapse; font-size: 8px; }.forecast-table th,.forecast-table td { padding: 7px 3px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }.forecast-table th:first-child { text-align: left; font-weight: 500; }.forecast-table thead { background: var(--secondary); }.forecast-table tbody tr:last-child { background: var(--primary); font-weight: 700; }.financial-panel { min-width: 0; }

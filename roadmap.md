@@ -57,7 +57,7 @@
 - [ ] Déployer les endpoints produits : /me/stores, /me/products et PATCH /products/ID absents (404) ; accès Cloudflare de déploiement non disponible ici. Comparer la version déployée avant remplacement car /stores exige category/contact_email non présents dans la source locale.
 - [ ] Tester de bout en bout le formulaire vendeur, les photos, la modification et la publication après déploiement des endpoints manquants.- [x] Test réel « Mes produits » (9 nov. 2026) : inscription, session protégée, chargement de la page sans erreur ; message clair affiché car l'API déployée est une ancienne version.
 - [x] Photos d'annonces : affichage agrandi sans recadrage depuis les cartes et galerie avec navigation sur la page détail (vérifié ordinateur et téléphone).
-- [x] Bannière d'accueil : décor animé des fêtes de décembre (neige, sapins, défilé d'articles) — à retirer après les fêtes sur demande.
+- [x] Bannière d'accueil : Noël remplacé par un compte à rebours du 1er janvier 2027 à minuit à Dakar, décor noir et or animé, pause et mouvements réduits ; 4 tests et contrôles ordinateur/téléphone, pause/reprise et passage aux vœux réussis.
 - [x] Alerte promotions : inscription sur l'appareil et message sur le site au retour du visiteur ; canal hors site (navigateur ou e-mail) en attente de la réponse du propriétaire.
 - [x] Alerte promotions par notification du navigateur (OneSignal) : inscription sur le site officiel et envoi automatique quand un produit devient une promotion.
 - [ ] Clé OneSignal « REST API Key » : la valeur enregistrée (25 caractères) est refusée par OneSignal (401) ; le propriétaire doit fournir la clé d'application commençant par os_v2_app_. Puis tester une vraie notification sur toutsuiteannonces.com après redéploiement.

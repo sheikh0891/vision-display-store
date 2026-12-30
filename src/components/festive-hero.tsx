@@ -1,40 +1,53 @@
-import type { CSSProperties } from 'react'
-import { Bell, CakeSlice, Gift, PartyPopper, Shirt, Snowflake, Sparkles, Star, ToyBrick, TreePine } from 'lucide-react'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { Pause, Play, Sparkles } from 'lucide-react'
+import { NEW_YEAR_YEAR, newYearCountdown } from '@/lib/new-year'
 
-const items = [
-  { icon: TreePine, label: 'Sapins de Noël' },
-  { icon: Gift, label: 'Idées cadeaux' },
-  { icon: Sparkles, label: 'Décorations' },
-  { icon: Shirt, label: 'Tenues de fête' },
-  { icon: ToyBrick, label: 'Jouets' },
-  { icon: CakeSlice, label: 'Repas de fête' },
-  { icon: Bell, label: 'Guirlandes' },
-  { icon: PartyPopper, label: 'Réveillon' },
-]
-
-// Fixed values so the server and the browser draw the same snow.
-const flakes = Array.from({ length: 22 }, (_, i) => ({
-  left: (i * 37 + 11) % 100, size: 8 + (i * 5) % 9, duration: 7 + (i * 3) % 7, delay: -((i * 13) % 12),
+const particles = Array.from({ length: 24 }, (_, i) => ({
+  left: (i * 37 + 7) % 100, top: (i * 19 + 13) % 100, delay: -(i % 7),
 }))
-const lights = [[50, 30], [38, 52], [62, 56], [30, 78], [50, 82], [70, 80], [22, 104], [44, 108], [62, 104], [80, 106]] as const
-const lightColors = ['var(--primary)', 'var(--destructive)', 'var(--inverse)']
 
-function Tree({ side }: { side: 'left' | 'right' }) {
-  return <svg className={`festive-tree festive-tree-${side}`} viewBox="0 0 100 140" aria-hidden>
-    <rect x="44" y="116" width="12" height="20" rx="2" fill="var(--ink-secondary)"/>
-    <path d="M50 14 74 50H26Z M50 36 82 82H18Z M50 62 92 118H8Z" fill="var(--success)"/>
-    <path d="m50 2 3.2 7 7.6.8-5.7 5 1.7 7.5L50 18.4l-6.8 3.9 1.7-7.5-5.7-5 7.6-.8Z" fill="var(--primary)" className="festive-star"/>
-    {lights.map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="3" fill={lightColors[i % 3]} className="festive-light" style={{ animationDelay: `${(i % 5) * 0.35}s` }}/>)}
-  </svg>
-}
-
-/** Decorative December layer for the home banner: snow, lit trees and a scrolling row of festive articles. */
+/** One fixed New Year, with a stable SSR fallback and an explicit animation control. */
 export function FestiveHero() {
-  return <div className="festive-layer" aria-hidden>
-    <div className="festive-snow">{flakes.map((f, i) => <Snowflake key={i} style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDuration: `${f.duration}s`, animationDelay: `${f.delay}s` } as CSSProperties}/>)}</div>
-    <Tree side="left"/><Tree side="right"/>
-    <div className="festive-marquee"><div className="festive-track">
-      {[0, 1].map(copy => <div className="festive-group" key={copy}>{items.map(({ icon: Icon, label }) => <span className="festive-chip" key={label}><Icon/>{label}<Star className="festive-sep"/></span>)}</div>)}
-    </div></div>
+  const [countdown, setCountdown] = useState<ReturnType<typeof newYearCountdown> | null>(null)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    setCountdown(newYearCountdown(Date.now()))
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPlaying(!preference.matches)
+    const changed = () => setPlaying(!preference.matches)
+    preference.addEventListener('change', changed)
+    return () => preference.removeEventListener('change', changed)
+  }, [])
+  useEffect(() => {
+    if (!playing) return
+    const tick = () => setCountdown(newYearCountdown(Date.now()))
+    tick()
+    const interval = window.setInterval(tick, 1000)
+    return () => window.clearInterval(interval)
+  }, [playing])
+
+  const units = [
+    { label: 'Jours', value: countdown?.days },
+    { label: 'Heures', value: countdown?.hours },
+    { label: 'Minutes', value: countdown?.minutes },
+    { label: 'Secondes', value: countdown?.seconds },
+  ]
+  return <div className={`new-year ${playing ? 'is-playing' : 'is-paused'}`}>
+    <div className="new-year-decoration" aria-hidden="true">
+      <div className="new-year-orbit new-year-orbit-left"/><div className="new-year-orbit new-year-orbit-right"/>
+      <div className="new-year-watermark">{NEW_YEAR_YEAR}</div>
+      {particles.map((p, i) => <i key={i} className="new-year-particle" style={{ left: `${p.left}%`, top: `${p.top}%`, animationDelay: `${p.delay}s`, '--particle-rotation': `${i * 23}deg` } as CSSProperties}/>)}
+    </div>
+    <div className="new-year-content">
+      <div className="new-year-kicker"><Sparkles size={14}/><span>ENSEMBLE VERS {NEW_YEAR_YEAR}</span><Sparkles size={14}/></div>
+      <h2>{countdown?.complete ? 'Bonne année 2027 !' : 'Une nouvelle année. Mille possibilités.'}</h2>
+      {countdown?.complete ? <p className="new-year-wishes" role="status">Toute l’équipe TOUT∞SUITE vous souhaite une année pleine de belles découvertes.</p> : <>
+        <div className="new-year-countdown" role="timer" aria-label="Compte à rebours du Nouvel An 2027" aria-live="off">
+          {units.map(({ label, value }) => <div className="new-year-unit" key={label}><div className="new-year-digit"><span key={value}>{value === undefined ? '—' : String(value).padStart(2, '0')}</span></div><span className="new-year-label">{label}</span></div>)}
+        </div>
+        <p className="new-year-date">1er janvier 2027 · Minuit à Dakar</p>
+      </>}
+      <button className="new-year-toggle" type="button" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={12}/> : <Play size={12}/>} {playing ? 'Mettre en pause' : 'Reprendre les animations'}</button>
+    </div>
   </div>
 }
